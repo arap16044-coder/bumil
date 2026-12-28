@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a8184f">
+<title>Buku Bumil</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* Design read: aplikasi pencatat untuk pasangan yang menanti kelahiran, gaya Buku KIA modern. ENERGY 2 / RHYTHM 2 / MOTION 1.
+   Warna: merah muda sampul Buku KIA, raspberry untuk tindakan, kunyit hanya untuk "sekarang" dan peringatan.
+   Huruf: Baloo 2 dan Mukta, satu keluarga, bulat seperti buku anak dan tetap terbaca kecil. Motif: kawung, 1 kelopak = 1 minggu. */
+:root{color-scheme:light dark;--bg:light-dark(#fbe3e7,#2b0e1c);--panel:light-dark(#fff,#3d1829);--ink:light-dark(#45102a,#fdeaee);--soft:light-dark(#753650,#e3b5c5);--main:light-dark(#a8184f,#ff9cb7);--onmain:light-dark(#fff,#3a0a1e);--line:light-dark(#b4607a,#b06c86);--hair:light-dark(#f0c5ce,#5d2b42);--hero:light-dark(#a8184f,#6b1539);--kunyit:#f5b32e;--gelap:#45102a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:72px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.1;margin:0}h2{font-size:30px}h3{font-size:21px;font-weight:600}p{margin:0}
+a{color:var(--main)}button,a[href],summary,select{cursor:pointer}:disabled{cursor:not-allowed;opacity:.55}[hidden],body[data-mode=bayi] .m-hamil,body:not([data-mode=bayi]) .m-bayi{display:none!important}
+button,.btn{font:700 16px/1.2 Mukta,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--main);background:var(--main);color:var(--onmain)}
+button:hover{filter:brightness(1.1)}button:active{transform:translateY(1px)}
+button.alt{background:none;color:var(--main)}button.kecil{min-height:44px;padding:6px 10px;border-color:transparent;background:none;color:var(--main);text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,select,textarea{font:16px/1.4 Mukta,sans-serif;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+label,.lab{display:grid;gap:4px;font-weight:600;font-size:15px}form{display:grid;gap:14px}.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.soft{color:var(--soft)}.kt{font-size:15px}.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.panel{background:var(--panel);border-radius:16px;padding:20px}.awas{background:var(--kunyit);color:var(--gelap);padding:14px 16px;border-radius:10px;font-weight:600}.awas a{color:inherit}
+.baris{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--hair)}.baris:first-child{border-top:0}.baris>div{flex:1 1 150px;overflow-wrap:anywhere}.act{display:flex;flex-wrap:wrap;margin-right:-10px}
+.kolom{display:grid;gap:18px}.aksi{display:flex;flex-wrap:wrap;gap:10px}
+main section{padding:26px 0}main section>.wrap{display:grid;gap:20px}
+.tutup-error{color:var(--ink);font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:860px){.kolom.lebar{grid-template-columns:1.15fr 1fr;align-items:start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--hero);color:#fff}header .wrap{display:flex;align-items:center;gap:10px;min-height:62px}
+h1{font-size:22px;flex:1;white-space:nowrap}#sinkron{font-size:14px}
+@media(max-width:480px){header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding-block:8px}#sinkron{grid-row:2;line-height:1.2}#btnDarurat{grid-area:1/2/3/3}}
+#btnDarurat{background:var(--kunyit);border-color:var(--kunyit);color:var(--gelap);min-height:44px;padding:8px 14px}header :focus-visible,#beranda :focus-visible{outline-color:#fff}
+nav{position:fixed;inset:auto 0 0;background:var(--panel);border-top:2px solid var(--main);z-index:5;display:flex;justify-content:center}
+nav a{flex:1;max-width:150px;min-height:58px;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
+@media(max-width:350px){nav a{font-size:12px}}nav a[aria-current]{background:var(--main);color:var(--onmain)}
+</style>
+<header><div class="wrap"><h1>Buku Bumil</h1><span id="sinkron" role="status">Memuat…</span><button id="btnDarurat" type="button">Tanda bahaya</button></div></header>
+<nav aria-label="Menu utama"><a href="#hari-ini">Hari ini</a><a href="#jadwal">Jadwal</a><a href="#pantau">Pantau</a><a href="#panduan">Panduan</a><a href="#persiapan" id="nPersiapan">Persiapan</a></nav>
+<main>
+
+<style>
+#beranda{background:var(--hero);color:#fff;padding:8px 0 30px}#beranda .wrap{display:grid;gap:22px;align-items:center}
+#minggu{font-size:clamp(42px,12vw,68px);line-height:1}#beranda p{font-size:18px}#kawung{width:100%;max-width:560px;display:block;margin:auto}
+.isi{fill:#ffc9d5}.kosong{fill:none;stroke:#e58aa6;stroke-width:1.2}.kini{fill:var(--kunyit)}
+@media(min-width:860px){#beranda .wrap{grid-template-columns:1fr 1.3fr}}
+#air{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#air button{width:48px;padding:0;font-size:24px}#air b{font-size:19px}
+.cek{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);border-radius:0;color:var(--ink);font-weight:400;font-size:17px;padding:10px 2px}
+.cek::before{content:"";flex:none;width:26px;height:26px;border:2px solid var(--line);border-radius:6px}.cek[aria-pressed=true]::before{content:"✓";background:var(--main);border-color:var(--main);color:var(--onmain);font:700 18px/22px sans-serif;text-align:center}
+.cek:hover{filter:none;text-decoration:underline}.cek[aria-pressed=true]{color:var(--soft)}
+</style>
+<div id="hari-ini-v" data-v="hari-ini">
+<div id="beranda"><div class="wrap"><div class="kolom" style="gap:8px"><h2 id="minggu">Minggu ke berapa?</h2><p id="ringkas">Isi tanggal di bawah untuk mulai menghitung.</p><p id="sisa"></p></div>
+<div><svg id="kawung" viewBox="0 0 320 128" role="img" aria-label="Penanda 40 minggu"></svg><p class="kt" id="kKawung" style="font-size:15px;text-align:center"></p></div></div></div>
+<section><div class="wrap">
+<div id="memuat" class="panel" role="status">Memuat catatan kehamilan…</div>
+<div id="masuk" class="panel" hidden><form id="fMasuk"><h3>Masuk ke Buku Bumil</h3><p class="soft">Pakai kode keluarga yang sama di HP Anda dan pasangan.</p><label for="alamatG" id="lAlamat" hidden>Alamat Google Anda<input id="alamatG" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/…/exec"></label><label for="kodeKel">Kode keluarga<input id="kodeKel" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label><p id="eMasuk" class="tutup-error" role="alert"></p><div class="aksi"><button id="bMasuk">Buka catatan</button></div></form></div>
+<div id="setup" class="panel" hidden><form id="fProfil"><h3>Tanggal kehamilan</h3><p class="soft">Kalau dokter sudah memberi HPL dari USG, pakai itu. Hasil USG awal lebih tepat daripada hitungan haid.</p>
+<label for="basis">Hitung dari<select id="basis"><option value="hpl">HPL dari USG atau dokter</option><option value="hpht">Hari pertama haid terakhir (HPHT)</option></select></label>
+<label for="tgl">Tanggal<input id="tgl" type="date" required></label>
+<div class="dua"><label for="tb">Tinggi badan (cm)<input id="tb" inputmode="decimal" placeholder="Boleh kosong"></label><label for="bb0">Berat sebelum hamil (kg)<input id="bb0" inputmode="decimal" placeholder="Boleh kosong"></label></div>
+<p id="eProfil" class="tutup-error" role="alert"></p><div class="aksi"><button>Simpan tanggal</button><button type="button" class="alt" id="batalProfil">Batal</button></div></form></div>
+<div id="isiHari" class="kolom lebar" hidden>
+<div class="panel"><h3>Hari ini</h3><p class="soft kt" id="tglHari"></p><div id="cekHari" style="margin:10px 0"></div><div id="air"><button type="button" class="alt" id="airK" aria-label="Kurangi satu gelas">−</button><span aria-live="polite"><b id="airN">0</b> dari 8 gelas air</span><button type="button" id="airT" aria-label="Tambah satu gelas">+</button></div><div id="kia" style="margin-top:14px;border-top:1px solid var(--hair)"></div></div>
+<div class="kolom"><div><h3>Periksa berikutnya</h3><div id="berikut" style="margin-top:8px"></div></div><div id="mingguan"><h3 id="jMinggu" aria-live="polite"></h3><p id="ukuran" class="kt" style="margin-top:4px;font-weight:600"></p><p id="janin" style="margin-top:6px"></p><p id="ibu" class="soft" style="margin-top:8px"></p>
+<div class="aksi" style="margin:6px 0 0 -10px"><button type="button" class="kecil" id="mKurang" aria-label="Minggu sebelumnya">Sebelumnya</button><button type="button" class="kecil" id="mTambah" aria-label="Minggu berikutnya">Berikutnya</button><button type="button" class="kecil" id="mKini">Kembali ke minggu ini</button></div></div>
+<div class="aksi"><button type="button" id="bLahir">Bayi sudah lahir</button><button type="button" class="alt" id="ubahTgl">Ubah tanggal</button><button type="button" class="kecil" id="henti">Hentikan hitungan minggu</button></div></div></div>
+<div id="isiBayi" class="kolom lebar" hidden>
+<div class="panel"><h3>Hari ini</h3><div id="hariBayi" style="margin:8px 0 14px"></div><div class="aksi"><button type="button" id="keSusu">Catat menyusu</button><button type="button" class="alt" id="kePopok">Catat popok</button></div></div>
+<div class="kolom"><div><h3>Berikutnya</h3><div id="berikutBayi" style="margin-top:8px"></div></div><div class="aksi"><button type="button" class="alt" id="ubahLahir">Ubah data lahir</button><button type="button" class="kecil" id="hentiBayi">Hentikan tampilan bayi</button></div></div></div>
+<div id="kFoto" hidden><h3>Jurnal foto</h3><div id="fotoBaru"></div><a href="#foto">Buka jurnal foto</a></div>
+</div></section></div>
+
+<style>.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 12px}.galeri button{display:grid;gap:4px;align-content:start;text-align:left;padding:0;border:0;background:none;color:var(--ink);font-weight:400;font-size:15px;overflow-wrap:anywhere}.galeri img,.galeri .rusak{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--hair)}.galeri button:hover{filter:none;text-decoration:underline}
+.rusak{display:grid;place-items:center;padding:8px;text-align:center}#fotoBaru .galeri{grid-template-columns:repeat(4,minmax(0,140px));margin:10px 0 6px}#fotoBaru .galeri span{display:none}#kFoto a{display:inline-block;padding:10px 0}#besar{width:100%;height:auto;max-height:60vh;object-fit:contain;border-radius:8px}@media(max-width:859px){#pFoto{order:-1}}.mini{flex:none;width:72px;margin-top:6px;padding:0;border:0;background:none}.mini img,.mini .rusak{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block;font-size:13px}
+input[type=file]{padding:6px}input::file-selector-button{font:700 15px Mukta,sans-serif;min-height:34px;margin-right:10px;padding:4px 12px;border:0;border-radius:6px;background:var(--main);color:var(--onmain);cursor:pointer}</style>
+<section data-v="foto" hidden><div class="wrap"><h2>Jurnal foto</h2><div class="kolom lebar">
+<div><div id="galeri"></div></div>
+<div class="panel" id="pFoto"><h3 id="hFoto">Tambah foto</h3><p id="infoFoto" class="soft kt" role="status" style="margin:6px 0 12px"></p><form id="fFoto"><label for="pFile" id="lPFile">Foto<input id="pFile" type="file" accept="image/*" required></label><label for="pTgl">Tanggal foto, kosong berarti hari ini<input id="pTgl" type="date"></label><label for="pCat">Catatan<textarea id="pCat" rows="2" maxlength="300" placeholder="Boleh kosong"></textarea></label><p id="eFoto" class="tutup-error" role="alert"></p><button id="bFoto">Simpan foto</button></form></div>
+</div></div></section>
+
+<style>.k{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--hair)}.k>b{font:700 30px/1 "Baloo 2",sans-serif}.k .cek{border:0;padding-left:0}.k.lalu>b{color:var(--soft)}</style>
+<section data-v="jadwal" hidden><div class="wrap"><h2>Jadwal periksa</h2><div class="kolom lebar">
+<div class="kolom"><div class="panel"><h3>Janji periksa</h3><div id="janji" style="margin:8px 0 16px"></div><form id="fJanji"><div class="dua"><label for="jTgl">Tanggal<input id="jTgl" type="date" required></label><label for="jJam">Jam<input id="jJam" type="time"></label></div><label for="jTempat">Tempat atau dokter<input id="jTempat" maxlength="120" placeholder="Nama puskesmas, klinik, atau RS" required></label><button>Tambah janji</button></form></div>
+<div class="panel"><h3>Pertanyaan untuk dokter</h3><div id="tanya" style="margin:8px 0 14px"></div><form id="fTanya"><label for="tIsi">Pertanyaan atau keluhan<textarea id="tIsi" rows="2" maxlength="500" required></textarea></label><button>Simpan pertanyaan</button></form></div></div>
+<div class="kolom m-bayi"><div class="panel"><h3>Imunisasi</h3><p class="soft kt">Jadwal program Kemenkes, Kepmenkes 1450 Tahun 2026. Ketuk vaksin untuk mencatat tanggalnya.</p><div id="imun"></div></div>
+<div class="panel"><h3>Kunjungan setelah lahir</h3><p class="soft kt">Empat kunjungan minimal sampai 42 hari. Tiga yang pertama sekaligus memeriksa bayi.</p><div id="nifas"></div></div></div>
+<div class="panel m-hamil"><h3>Enam periksa minimal</h3><p class="soft kt">Standar Kemenkes: 1 kali di trimester 1, 2 kali di trimester 2, 3 kali di trimester 3. Dokter bisa meminta lebih sering.</p><div id="enam"></div></div>
+</div></div></section>
+
+<style>#sub{grid-template-columns:repeat(4,minmax(0,1fr))}#sub.b{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:370px){#sub button{font-size:13px}}@media(min-width:600px){#sub{grid-template-columns:repeat(7,minmax(0,1fr))}#sub.b{grid-template-columns:repeat(6,minmax(0,1fr))}}.sub{display:grid;gap:6px}.sub button{padding:8px 2px;background:none;color:var(--ink);border-color:transparent;border-bottom-color:var(--line);border-radius:0;font-weight:600;font-size:15px}.sub button[aria-pressed=true]{border-bottom:5px solid var(--main);color:var(--main)}
+.pilih input{flex:none}#tdHari button{padding:0}#tdHari button[aria-pressed=false]{background:none;color:var(--ink);border-color:var(--line);font-weight:400}.dua button.besar{min-height:120px;border-radius:20px;font:700 24px/1.1 "Baloo 2",sans-serif}.pilih{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.pilih legend{font-weight:600;font-size:15px;padding:0 0 6px}.pilih label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;font-weight:400;font-size:16px;cursor:pointer}.pilih label:hover{text-decoration:underline}.pilih label:has(:checked){border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);font-weight:600}.pilih input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--main)}
+#tapTendang,#tapKon,#tapSusu{width:100%;min-height:190px;border-radius:24px;font:700 34px/1.1 "Baloo 2",sans-serif}#tapTendang small,#tapKon small,#tapSusu small{display:block;font:600 17px/1.4 Mukta}
+#grafik,#kurva{width:100%;height:190px;display:block}#kurva{height:260px}#grafik text,#kurva text{font:14px Mukta,sans-serif;fill:var(--soft)}.angka{font:700 34px/1.1 "Baloo 2",sans-serif}</style>
+<section data-v="pantau" hidden><div class="wrap"><h2>Pantau</h2><div class="sub" id="sub" role="group" aria-label="Jenis catatan"><button type="button" data-s="susu" data-m="b">Menyusu</button><button type="button" data-s="popok" data-m="b">Popok</button><button type="button" data-s="tumbuh" data-m="b">Tumbuh</button><button type="button" data-s="keluhan">Keluhan</button><button type="button" data-m="h" data-s="tendang">Gerakan</button><button type="button" data-m="h" data-s="kontraksi">Kontraksi</button><button type="button" data-m="h" data-s="berat">Berat</button><button type="button" data-s="tensi">Tensi</button><button type="button" data-m="h" data-s="usg">USG</button><button type="button" data-s="lab">Lab</button></div>
+<div data-p="keluhan" class="kolom lebar" hidden><div class="kolom"><div id="awasL" role="alert" class="kolom" style="gap:10px"></div><form id="fKel"><label for="qTgl">Tanggal, kosong berarti hari ini<input id="qTgl" type="date"></label><fieldset class="pilih" id="qPilih"><legend>Yang dirasakan ibu</legend></fieldset><label for="qHati">Suasana hati<select id="qHati"><option value="">Tidak dicatat</option><option>Senang</option><option>Biasa</option><option>Cemas</option><option>Sedih</option></select></label><label for="qCat">Catatan<textarea id="qCat" rows="2" maxlength="500" placeholder="Boleh kosong"></textarea></label><p id="eQ" class="tutup-error" role="alert"></p><button>Simpan keluhan</button></form></div><div class="panel"><h3>Riwayat keluhan</h3><div id="rQ"></div><div id="wM" style="margin-top:20px"><h3>Riwayat cek mingguan</h3><div id="rM"></div></div></div></div>
+<div data-p="susu" class="kolom lebar" hidden><div class="kolom"><p id="infoS"></p><button type="button" id="tapSusu" hidden></button><button type="button" class="alt" id="batalSusu" hidden>Batalkan, jangan dicatat</button><div class="dua" id="pilihSisi"><button type="button" class="besar" data-sisi="Kiri">Mulai kiri</button><button type="button" class="besar" data-sisi="Kanan">Mulai kanan</button></div><form id="fBotol"><label for="oMl">Minum dari botol atau sendok (ml)<input id="oMl" inputmode="numeric" required></label><p id="eO" class="tutup-error" role="alert"></p><button class="alt">Simpan jumlah</button></form></div><div class="panel"><h3>Riwayat menyusu</h3><div id="rS"></div></div></div>
+<div data-p="popok" class="kolom lebar" hidden><div class="kolom"><p>Ketuk setiap kali mengganti popok.</p><div class="dua"><button type="button" class="besar" data-popok="pipis">Pipis</button><button type="button" class="besar" data-popok="bab">BAB</button></div><button type="button" class="alt" data-popok="dua">Pipis dan BAB</button><p id="infoP"></p><p class="soft kt">Mulai hari ke-5, bayi yang cukup minum biasanya pipis paling sedikit 6 kali sehari. BAB yang pucat seperti dempul harus segera diperiksakan.</p></div><div class="panel"><h3>Riwayat popok</h3><div id="rP"></div></div></div>
+<div data-p="tumbuh" class="kolom lebar" hidden><div class="kolom"><div class="sub" id="ukur" role="group" aria-label="Kurva" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-u="kg">Berat</button><button type="button" data-u="cm">Panjang</button><button type="button" data-u="lk">Kepala</button></div><svg id="kurva" role="img"></svg><p id="infoG" class="soft kt"></p><form id="fG"><div class="dua"><label for="gKg">Berat (kg)<input id="gKg" inputmode="decimal"></label><label for="gCm">Panjang (cm)<input id="gCm" inputmode="decimal"></label><label for="gLk">Lingkar kepala (cm)<input id="gLk" inputmode="decimal"></label></div><label for="gTgl">Tanggal ukur, kosong berarti hari ini<input id="gTgl" type="date"></label><p id="eG" class="tutup-error" role="alert"></p><button>Simpan ukuran</button></form></div><div class="panel"><h3>Riwayat ukuran</h3><div id="rG"></div></div></div>
+<div data-p="tendang" class="kolom lebar"><div class="kolom"><p id="infoT"></p><button type="button" id="tapTendang"></button><div class="aksi"><button type="button" class="alt" id="undoT">Hapus ketukan terakhir</button><button type="button" class="alt" id="selesaiT">Selesai</button></div><div id="awasT" role="alert"></div></div><div class="panel"><h3>Riwayat gerakan</h3><div id="rT"></div></div></div>
+<div data-p="kontraksi" class="kolom lebar" hidden><div class="kolom"><p id="infoK"></p><button type="button" id="tapKon"></button><div id="ringK"></div><div id="awasK" role="alert"></div></div><div class="panel"><h3>Riwayat kontraksi</h3><div id="rK"></div></div></div>
+<div data-p="berat" class="kolom lebar" hidden><div class="kolom"><div id="ringB"></div><svg id="grafik" role="img" aria-label="Grafik berat badan"></svg><form id="fB"><div class="dua"><label for="bKg">Berat (kg)<input id="bKg" inputmode="decimal" required></label><label for="bTgl">Tanggal, kosong berarti hari ini<input id="bTgl" type="date"></label></div><p id="eB" class="tutup-error" role="alert"></p><button>Simpan berat</button></form></div><div class="panel"><h3>Riwayat berat</h3><div id="rB"></div></div></div>
+<div data-p="tensi" class="kolom lebar" hidden><div class="kolom"><p>Duduk tenang 5 menit sebelum mengukur. Batas waspada saat hamil dan nifas adalah 140/90.</p><div id="awasD" role="alert"></div><form id="fD"><div class="dua"><label for="dS">Atas (sistolik)<input id="dS" inputmode="numeric" required></label><label for="dD">Bawah (diastolik)<input id="dD" inputmode="numeric" required></label></div><p id="eD" class="tutup-error" role="alert"></p><button>Simpan tensi</button></form></div><div class="panel"><h3>Riwayat tensi</h3><div id="rD"></div></div></div>
+<div data-p="usg" class="kolom lebar" hidden><div class="kolom"><p>Salin angka dari lembar hasil USG. Isi yang ada saja.</p><form id="fU"><label for="uTgl">Tanggal USG, kosong berarti hari ini<input id="uTgl" type="date"></label><div class="dua"><label for="uBerat">Taksiran berat janin (gram)<input id="uBerat" inputmode="numeric"></label><label for="uDjj">Detak jantung janin (per menit)<input id="uDjj" inputmode="numeric"></label></div><label for="uPos">Posisi janin<select id="uPos"><option value="">Tidak ditulis</option><option>Kepala di bawah</option><option>Sungsang</option><option>Melintang</option></select></label><label for="uCat">Catatan dokter<textarea id="uCat" rows="3" maxlength="800" placeholder="Misalnya letak plasenta dan air ketuban"></textarea></label><label for="uFile" id="lUFile"><span id="tUFile">Foto hasil USG</span><input id="uFile" type="file" accept="image/*"></label><p id="eU" class="tutup-error" role="alert"></p><button id="bU">Simpan hasil USG</button></form></div><div class="panel"><h3>Riwayat USG</h3><div id="rU"></div></div></div>
+<div data-p="lab" class="kolom lebar" hidden><div class="kolom"><p>Simpan satu tes setiap kali. Batas tiap laboratorium bisa berbeda, jadi ikuti lembar hasil dan penjelasan dokter.</p><form id="fL"><label for="lJenis">Jenis tes<select id="lJenis"></select></label><label for="lNama" id="wNama">Nama tes<input id="lNama" maxlength="80"></label><label for="lAngka" id="wAngka"><span id="tAngka"></span><input id="lAngka" inputmode="decimal"></label><label for="lPilih" id="wPilih">Hasil<select id="lPilih"></select></label><label for="lTeks" id="wTeks">Hasil<input id="lTeks" maxlength="200"></label><label for="lTgl">Tanggal tes, kosong berarti hari ini<input id="lTgl" type="date"></label><p id="eL" class="tutup-error" role="alert"></p><button>Simpan hasil lab</button></form></div><div class="panel"><h3>Riwayat lab</h3><div id="rL"></div></div></div>
+<div class="kolom" style="justify-items:start;gap:10px"><button type="button" class="alt" id="gantiCatatan" hidden></button><button type="button" class="alt" id="salin">Salin ringkasan untuk dokter</button><label for="teks" id="lTeks" hidden style="width:100%">Ringkasan<textarea id="teks" rows="9" readonly></textarea></label></div>
+</div></section>
+
+<style>.st{flex:none;font-weight:700;width:74px}.st.hindari{background:var(--main);color:var(--onmain);border-radius:6px;text-align:center}.st.batasi{border:2px solid var(--main);border-radius:6px;text-align:center}#gizi ul,.daftar ul{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}#sumber{border-top:1px solid var(--line);padding-top:14px}</style>
+<section data-v="panduan" hidden><div class="wrap m-bayi"><h2>Panduan ibu dan bayi</h2><div class="kolom lebar"><div class="kolom">
+<div class="panel"><h3>Perkembangan bayi</h3><div class="aksi" style="margin-left:-10px"><button type="button" class="kecil" id="pKurang" aria-label="Rentang umur sebelumnya">Sebelumnya</button><button type="button" class="kecil" id="pTambah" aria-label="Rentang umur berikutnya">Berikutnya</button></div><p id="jKembang" aria-live="polite" style="font-weight:700"></p><div id="kembang" style="margin:6px 0 12px"></div><p id="infoKembang" class="kt"></p></div>
+<div class="panel"><h3>Makanan pendamping ASI</h3><p class="soft kt">Mulai umur 6 bulan. Dahulukan protein hewani seperti telur, ikan, ayam, dan daging matang.</p><div id="mpasi"></div></div></div>
+<div class="kolom daftar"><div><h3>Menyusui</h3><ul><li>Beri ASI saja sampai umur 6 bulan, tanpa air putih, madu, atau makanan lain. Kalau ASI belum cukup, bicarakan dulu dengan bidan atau dokter.</li><li>Susui 8 sampai 12 kali sehari. Bangunkan bayi baru lahir kalau tidur lebih dari 3 jam.</li><li>Jangan buang ASI pertama yang kekuningan. Itu kolostrum, penting untuk kekebalan bayi.</li><li>Mulut bayi terbuka lebar, bibir bawah terlipat keluar, dan dagunya menempel di payudara.</li><li>Kosongkan satu payudara dulu, baru pindah ke sisi lain.</li></ul></div>
+<div><h3>Merawat bayi baru lahir</h3><ul><li>Tidurkan telentang di kasur datar, tanpa bantal, selimut tebal, atau boneka.</li><li>Jaga tali pusat bersih dan kering. Jangan diberi ramuan atau bedak.</li><li>Jaga badan bayi hangat, dan cuci tangan sebelum memegangnya.</li><li>Jauhkan dari asap rokok.</li></ul></div>
+<div><h3>Pemulihan ibu</h3><ul><li>Datangi empat kunjungan nifas walaupun merasa sehat.</li><li>Makan beragam dan minum sekitar 14 gelas air sehari selama 6 bulan pertama menyusui.</li><li>Istirahat saat bayi tidur. Pasangan mengambil alih pekerjaan rumah.</li><li>Tanyakan vitamin A, tablet tambah darah, dan pilihan KB saat kunjungan.</li><li>Setelah caesar, jaga luka tetap bersih dan kering.</li><li>Sedih atau cemas yang tidak hilang dalam 2 minggu perlu dibicarakan dengan bidan atau dokter. Ini bisa ditangani dan bukan kesalahan ibu.</li></ul></div>
+<div class="kt soft" style="border-top:1px solid var(--line);padding-top:14px">Panduan umum dari Buku KIA Kemenkes, CDC, dan WHO. Kurva memakai Standar Pertumbuhan Anak WHO. Aplikasi ini mencatat dan mengingatkan, tidak mendiagnosis. Ikuti anjuran bidan atau dokter kalau berbeda.</div></div></div></div><div class="wrap m-hamil"><h2>Panduan makan</h2><div class="kolom lebar"><div class="panel"><h3>Boleh dimakan?</h3><label for="cari" style="margin:10px 0">Cari makanan atau minuman<input id="cari" type="search" placeholder="Contoh: nanas, kopi, sushi"></label><div id="makanan"></div></div>
+<div class="kolom"><div class="sub" id="tri" role="group" aria-label="Trimester" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-t="1">Trimester 1</button><button type="button" data-t="2">Trimester 2</button><button type="button" data-t="3">Trimester 3</button></div><div id="gizi"></div>
+<div class="panel"><h3 id="jPorsi"></h3><p class="soft kt" style="margin:4px 0 6px">Bagi menjadi 3 kali makan utama dan 1 sampai 2 selingan.</p><div id="porsi"></div><p class="kt" style="margin-top:10px">Garam paling banyak 1 sendok teh sehari. Air putih 8 sampai 12 gelas sehari.</p></div>
+<div class="daftar"><h3>Jangan dilakukan selama hamil</h3><ul><li>Minum obat tanpa resep dokter</li><li>Merokok atau berada di dekat asap rokok</li><li>Minum alkohol dan jamu</li><li>Aktivitas berat sampai kelelahan</li><li>Tidur telentang lebih dari 10 menit di trimester 2 dan 3</li><li>Jongkok terlalu lama, melompat, mengejan, atau membungkuk tanpa pegangan</li><li>Gerakan yang berisiko membuat jatuh</li></ul></div>
+<div id="sumber" class="kt soft">Panduan umum dari Kemenkes (Buku KIA 2024, AKG 2019), WHO, dan ACOG. Info janin per minggu dari Mayo Clinic, ukurannya dari perinatology.com. Aplikasi ini mencatat dan mengingatkan, tidak mendiagnosis. Ikuti anjuran bidan atau dokter kalau berbeda.</div></div></div></div></section>
+
+<section data-v="persiapan" hidden><div class="wrap"><h2 id="hPersiapan">Persiapan lahiran</h2><div class="kolom lebar"><div class="kolom m-hamil"><div class="panel"><h3>Persiapan melahirkan</h3><p class="soft kt" id="nSiap"></p><div id="siapL" style="margin-top:8px"></div></div><div class="panel"><h3>Tas rumah sakit</h3><p class="soft kt" id="nTas"></p><div id="tas" style="margin:8px 0 14px"></div><form id="fTas"><label for="tasIsi">Barang lain<input id="tasIsi" maxlength="100" required></label><button>Tambah barang</button></form></div>
+<div class="panel"><h3>Calon nama bayi</h3><div id="nama" style="margin:8px 0 14px"></div><form id="fNama"><label for="nIsi">Nama<input id="nIsi" maxlength="80" required></label><label for="nArti">Arti<input id="nArti" maxlength="160" placeholder="Boleh kosong"></label><button>Simpan nama</button></form></div></div>
+<div class="kolom"><div class="panel"><form id="fRencana"><h3 id="hRencana">Rencana persalinan</h3><p class="soft kt">Nomor di sini ikut tampil di layar Tanda bahaya.</p>
+<label for="rTempat">Tempat bersalin<input id="rTempat" maxlength="160"></label><label for="rTelp">Telepon tempat bersalin<input id="rTelp" type="tel" maxlength="30"></label><label for="rBidan">Bidan atau dokter<input id="rBidan" maxlength="120"></label><label for="rBidanT">Telepon bidan atau dokter<input id="rBidanT" type="tel" maxlength="30"></label><label for="rAntar" class="m-hamil">Kendaraan dan pengantar<input id="rAntar" maxlength="160"></label><label for="rDarah" class="m-hamil">Golongan darah dan calon pendonor<input id="rDarah" maxlength="160"></label><label for="rBiaya" class="m-hamil">Pembiayaan (BPJS, asuransi, tabungan)<input id="rBiaya" maxlength="160"></label><label for="rCatat" class="m-hamil">Keinginan saat bersalin<textarea id="rCatat" rows="3" maxlength="800"></textarea></label><button>Simpan rencana</button></form></div>
+<div class="panel"><form id="fMedis"><h3>Data medis darurat</h3><p class="soft kt">Tampil di layar Tanda bahaya untuk ditunjukkan ke petugas IGD. Tulis "tidak ada" kalau memang tidak ada.</p><p id="mGol" class="kt"></p>
+<label for="mAlergi">Alergi obat atau makanan<input id="mAlergi" maxlength="300"></label><label for="mObat">Obat dan suplemen yang diminum<textarea id="mObat" rows="2" maxlength="500"></textarea></label><label for="mSakit">Penyakit dan operasi sebelumnya<textarea id="mSakit" rows="2" maxlength="500"></textarea></label><label for="mRiwayat">Riwayat kehamilan sebelumnya<textarea id="mRiwayat" rows="2" maxlength="500"></textarea></label><button>Simpan data medis</button></form></div>
+<div class="panel"><h3>Cadangan data</h3><p class="soft kt" style="margin:6px 0 14px">Satu file berisi semua catatan dan foto, termasuk hasil lab. File ini tidak dikunci, jadi simpan di tempat yang hanya bisa Anda berdua buka.</p><div class="kolom" style="gap:14px"><button type="button" id="unduh">Unduh cadangan</button><label for="cFile">Pulihkan dari file cadangan<input id="cFile" type="file" accept=".json,application/json"></label><p id="iCad" class="kt" role="status"></p></div></div></div></div></div></section>
+</main>
+
+<style>dialog{border:0;border-radius:16px;padding:0;background:var(--panel);color:var(--ink);width:min(620px,calc(100% - 24px));max-height:88vh}dialog::backdrop{background:#2b0e1cb3}dialog>div{padding:22px;display:grid;gap:16px}dialog ul{margin:0;padding-left:20px;display:grid;gap:7px}.telp{font:700 24px "Baloo 2",sans-serif}
+#toast{position:fixed;inset:auto 14px 72px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:9;min-height:52px}#toast button{background:none;border:0;color:inherit;text-decoration:underline}</style>
+<dialog id="darurat" aria-labelledby="jDar"><div><h2 id="jDar">Ke IGD sekarang kalau</h2><ul class="m-hamil">
+<li>Perdarahan dari jalan lahir</li><li>Ketuban pecah atau merembes, apalagi kalau hijau atau berbau</li><li>Gerakan janin berhenti atau berkurang dari biasanya</li><li>Sakit kepala hebat, pandangan kabur, atau nyeri ulu hati</li><li>Bengkak mendadak di wajah atau tangan</li><li>Kejang atau pingsan</li><li>Nyeri perut hebat</li><li>Sesak napas atau nyeri dada</li><li>Demam tinggi</li><li>Muntah terus sampai tidak bisa minum</li><li>Kontraksi teratur sebelum 37 minggu</li></ul>
+<div class="m-hamil kolom" style="gap:10px"><h3>Periksa ke puskesmas atau RS hari ini kalau</h3><ul><li>Demam lebih dari 2 hari, atau menggigil dan berkeringat di daerah malaria</li><li>Sakit saat kencing, keputihan, atau gatal di kemaluan</li><li>Diare 3 kali atau lebih sehari, lebih dari 1 hari</li><li>Batuk lebih dari 2 minggu, atau serumah dengan penderita TB</li><li>Jantung berdebar</li><li>Sulit tidur dan cemas berlebihan</li></ul></div>
+<div class="m-bayi kolom" style="gap:12px"><h3>Bayi</h3><ul><li>Demam 38°C atau lebih, atau badannya dingin</li><li>Tidak mau menyusu, lemah, atau sulit dibangunkan</li><li>Sesak napas atau kejang</li><li>Kulit atau mata kuning</li><li>Muntah terus atau diare</li><li>Tali pusat merah, berbau, atau bernanah</li><li>BAB pucat seperti dempul</li><li>Menangis terus dan tidak bisa ditenangkan</li></ul>
+<h3>Ibu, sampai 6 minggu setelah lahir</h3><ul><li>Perdarahan memenuhi satu pembalut dalam satu jam, atau gumpalan lebih besar dari telur</li><li>Cairan berbau dari jalan lahir</li><li>Demam 38°C atau lebih</li><li>Sakit kepala hebat, pandangan kabur, atau kejang</li><li>Bengkak di wajah atau tangan</li><li>Sesak napas, nyeri dada, atau pingsan</li><li>Betis bengkak, merah, atau nyeri</li><li>Nyeri perut hebat</li><li>Payudara bengkak, merah, dan nyeri</li></ul></div>
+<div class="awas">Telepon ambulans: <a class="telp" target="_top" href="tel:119">119</a> atau <a class="telp" target="_top" href="tel:112">112</a>. Layanan bisa berbeda di tiap daerah. Kalau tidak tersambung, langsung berangkat ke IGD terdekat.</div><div id="kontak"></div><div id="medis"></div>
+<p>Kalau muncul pikiran menyakiti diri sendiri atau bayi, itu juga darurat. Jangan sendirian, dan minta diantar ke IGD.</p><button type="button" id="tutupDar">Tutup</button></div></dialog>
+<dialog id="dHenti" aria-labelledby="jHen"><div><h3 id="jHen">Hentikan hitungan minggu?</h3><p id="tHen">Minggu, tugas harian, dan info janin tidak lagi ditampilkan. Semua catatan tetap tersimpan, dan hitungan bisa dilanjutkan kapan saja.</p><div class="aksi"><button type="button" id="yaHenti">Hentikan hitungan</button><button type="button" class="alt" id="tdkHenti">Batal</button></div></div></dialog>
+<dialog id="dLahir" aria-labelledby="jLah"><div><h3 id="jLah">Data lahir bayi</h3><form id="fLahir"><label for="hTgl">Tanggal lahir<input id="hTgl" type="date" required></label><label for="hNama">Nama bayi<input id="hNama" maxlength="60" placeholder="Boleh kosong"></label><label for="hJk">Jenis kelamin<select id="hJk" required><option value="">Pilih</option><option value="P">Perempuan</option><option value="L">Laki-laki</option></select></label><div class="dua"><label for="hBb">Berat lahir (gram)<input id="hBb" inputmode="numeric" placeholder="Boleh kosong"></label><label for="hPb">Panjang lahir (cm)<input id="hPb" inputmode="decimal" placeholder="Boleh kosong"></label><label for="hLk">Lingkar kepala (cm)<input id="hLk" inputmode="decimal" placeholder="Boleh kosong"></label></div><p id="iLahir" class="soft kt"></p><p id="eLah" class="tutup-error" role="alert"></p><div class="aksi"><button>Simpan data lahir</button><button type="button" class="alt" id="batalLahir">Batal</button><button type="button" class="kecil" id="hapusLahir">Hapus dan kembali ke masa hamil</button></div></form></div></dialog>
+<dialog id="dImun" aria-labelledby="jImun"><div><h3 id="jImun"></h3><form id="fImun"><label for="iTgl">Tanggal<input id="iTgl" type="date" required></label><p id="eI" class="tutup-error" role="alert"></p><div class="aksi"><button>Simpan tanggal</button><button type="button" class="alt" id="hapusImun">Hapus tanggal</button><button type="button" class="kecil" id="tutupImun">Batal</button></div></form></div></dialog>
+<dialog id="dFoto" aria-labelledby="jFoto"><div><h3 id="jFoto"></h3><div id="wBesar"></div><p id="kBesar" style="overflow-wrap:anywhere"></p><div class="aksi"><button type="button" id="tutupFoto">Tutup</button><button type="button" class="alt" id="ubahFoto">Ubah</button><button type="button" class="alt" id="hapusFoto">Hapus</button></div></div></dialog>
+<dialog id="dKal" aria-labelledby="jKal"><div><h3 id="jKal">Tambah ke kalender</h3><p id="tKal"></p><div class="aksi"><a class="btn" id="kGoogle" target="_blank" rel="noopener" style="text-decoration:none;color:var(--onmain)">Google Calendar</a><button type="button" class="alt" id="kIcs">Unduh untuk kalender lain</button></div><p class="soft kt">Kalau janji berubah di sini, ubah juga di kalender. File untuk kalender lain, termasuk iPhone, sudah berisi pengingat sehari dan dua jam sebelumnya. Di Google Calendar, pengingatnya ikut pengaturan akun Anda.</p><p id="eKal" class="tutup-error" role="alert"></p><button type="button" class="kecil" id="tutupKal">Tutup</button></div></dialog>
+<dialog id="dHapus" aria-labelledby="jHap"><div><h3 id="jHap">Hapus permanen?</h3><p id="tHap"></p><div class="aksi"><button type="button" id="yaHapus">Hapus permanen</button><button type="button" class="alt" id="tdkHapus">Batal</button></div></div></dialog>
+<dialog id="dTtd" aria-labelledby="jTtd"><div><h3 id="jTtd">Catatan TTD atau MMS</h3><div><p id="tdBulan" aria-live="polite" style="font-weight:700"></p><p id="tdJml"></p></div><div class="aksi" style="margin:-8px 0 -8px -10px"><button type="button" class="kecil" id="tdKurang" aria-label="Bulan sebelumnya">Sebelumnya</button><button type="button" class="kecil" id="tdTambah" aria-label="Bulan berikutnya">Berikutnya</button></div><div id="tdHari" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px"></div><p class="soft kt">Ketuk tanggal yang terlupa dicatat. Minum satu setiap hari selama hamil, sebaiknya malam sebelum tidur supaya tidak mual. Barengi dengan buah kaya vitamin C, dan jangan bersama teh, kopi, susu, kalsium, atau obat maag. Kalau dosis dari bidan atau dokter berbeda, ikuti itu.</p><button type="button" id="tutupTtd">Tutup</button></div></dialog>
+<dialog id="dCek" aria-labelledby="jCek"><div><h3 id="jCek"></h3><form id="fCek"><fieldset class="pilih" id="cPilih"><legend>Centang yang dialami minggu ini. Kosongkan semua kalau tidak ada.</legend></fieldset><div id="awasC" role="alert"></div><div class="aksi"><button>Simpan cek minggu ini</button><button type="button" class="alt" id="batalCek">Batal</button></div></form></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- Penghubung ke Kode.gs: catatan di Google Sheets, foto di Google Drive ---------- */
+const layanan=(()=>{
+  const JEDA=10000,G=self.google?.script,SIMPAN='bumil-masuk';let alamat='',kode='',rev=-1,batas=-1,isi=new Map,kabar=()=>{},mintaKode=()=>{},narik=false,jam;
+  const galat=e=>{const m=/GALAT:(\w+)/.exec(e?.message);return{code:m?m[1]:/network|connection|HTTP 0|habis waktu/i.test(e?.message)?'unavailable':'server',message:e?.message}};
+  /* Dua jalur: di dalam Apps Script lewat google.script, di alamat sendiri lewat doPost tanpa kuki, jadi akun Google di browser tidak berpengaruh */
+  const lewatGoogle=(nama,a)=>new Promise((ya,tdk)=>G.run.withSuccessHandler(ya).withFailureHandler(tdk)[nama](...a));
+  async function lewatWeb(nama,a){let r;try{const t=await fetch(alamat,{method:'POST',credentials:'omit',body:JSON.stringify({nama,isi:a})});r=await t.json()}catch(e){throw Error('network: '+e.message)}if('galat'in r)throw Error(r.galat);return r.hasil}
+  const panggil=(nama,...a)=>new Promise((ya,tdk)=>{const t=setTimeout(()=>tdk(galat(Error('habis waktu'))),nama.startsWith('foto')?120000:45000);
+    (G?lewatGoogle:lewatWeb)(nama,[kode,...a]).then(ya,e=>tdk(galat(e))).finally(()=>clearTimeout(t))});
+  /* Jawaban yang lebih tua dari tulisan terakhir HP ini diabaikan, supaya catatan baru tidak mundur */
+  async function tarik(){if(narik||!kode)return;narik=true;clearTimeout(jam);
+    try{const r=await panggil('muat',rev);if(r.catatan&&r.rev>=batas){isi=new Map(r.catatan);rev=r.rev}kabar(isi,null)}
+    catch(e){if(e.code==='kode'||e.code==='belum'){kode='';mintaKode(e.code)}else{console.warn(e.message);kabar(isi,e)}}
+    finally{narik=false;clearTimeout(jam);if(kode&&!document.hidden)jam=setTimeout(tarik,rev<batas?0:JEDA)}}
+  async function tulis(id,cara,d){const r=await panggil('tulis',id,cara,d??null),urut=r.rev===rev+1;
+    r.isi?isi.set(id,r.isi):isi.delete(id);batas=Math.max(batas,r.rev);if(urut)rev=r.rev;kabar(isi,null);if(!urut)tarik()}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tarik()});
+  const foto=new Map,antre=[];let jalan=0;
+  const lanjut=()=>{while(jalan<3&&antre.length){jalan++;antre.shift()().finally(()=>{jalan--;lanjut()})}};
+  const fotoData=id=>{if(!foto.has(id)){const p=new Promise((ya,tdk)=>{antre.push(()=>panggil('fotoAmbil',id).then(ya,tdk));lanjut()});foto.set(id,p);p.catch(()=>foto.delete(id))}return foto.get(id)};
+  const awalan=G?f=>G.url.getLocation(l=>f(l.parameter.k||'',l.hash)):f=>{let s;try{s=JSON.parse(localStorage.getItem(SIMPAN))}catch{}alamat=s?.alamat||'';f(s?.kode||'',location.hash.slice(1))};
+  return{web:!G,alamat:()=>alamat,
+    db:{doc:id=>({set:d=>tulis(id,'ganti',d),update:d=>tulis(id,'tambal',d),delete:()=>tulis(id,'hapus')}),
+      pantau(f,m,awal){kabar=f;mintaKode=m;awalan((k,h)=>{kode=k;awal(h);kode?tarik():m('')})}},
+    /* Kode diingat di alamat halaman (Apps Script) atau di HP ini (alamat sendiri), jadi tidak perlu diketik lagi */
+    async masuk(k,url){kode=k;alamat=url;try{const r=await panggil('muat',-1);isi=new Map(r.catatan);rev=r.rev;G?G.history.replace(null,{k},''):localStorage.setItem(SIMPAN,JSON.stringify({alamat,kode}));kabar(isi,null);clearTimeout(jam);jam=setTimeout(tarik,JEDA)}catch(e){kode='';throw e}},
+    pindah:v=>G?G.history.push(null,{k:kode},v):history.pushState(null,'','#'+v),saatKembali:f=>G?G.history.setChangeHandler(e=>f(e.location.hash)):addEventListener('popstate',()=>f(location.hash.slice(1))),
+    aset:{fotoData,upload:async b=>{const d=await new Promise((ya,tdk)=>{const r=new FileReader;r.onload=()=>ya(r.result.split(',')[1]);r.onerror=tdk;r.readAsDataURL(b)}),id=await panggil('fotoSimpan',d);foto.set(id,Promise.resolve(d));return{id}},delete:async id=>{await panggil('fotoHapus',id);foto.delete(id)}},
+    unduhan:{async save({filename,data}){const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}};
+})();
+
+const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k==='on'?e.onclick=p.on:k in e&&k!=='style'?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c.filter(x=>x!=null));return e};
+const isi=(id,...c)=>$(id).replaceChildren(...c);
+const HARI=864e5,p2=n=>String(n).padStart(2,'0'),ymd=(d=new Date)=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const num=s=>{const[a,b,c]=String(s).split('-').map(Number);return Date.UTC(a,b-1,c)/HARI},tgl=(n,o={day:'numeric',month:'long',year:'numeric'})=>new Date(n*HARI).toLocaleDateString('id-ID',{...o,timeZone:'UTC'});
+const jam=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),des=s=>parseFloat(String(s).replace(',','.')),ang=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1});
+const dur=s=>s<60?s+' detik':Math.floor(s/60)+' menit '+(s%60?s%60+' detik':'');
+
+/* ---------- Penyimpanan: satu dokumen per catatan ---------- */
+let data=new Map,server=new Map,pend=new Map,siap=false,gagal=false,putus=false,perluKode=false;const antre={};
+const ambil=t=>[...data].filter(([,d])=>d.t===t).map(([id,d])=>({id,...d}));
+const satu=id=>data.get(id),{aset,unduhan}=layanan;
+let tmr;
+function toast(m,urung){clearTimeout(tmr);const t=$('toast');t.replaceChildren(el('span',{},m));if(urung)t.append(el('button',{type:'button',on(){t.hidden=true;urung()}},'Urungkan'));t.hidden=false;tmr=setTimeout(()=>t.hidden=true,6000)}
+/* tambal: hanya bagian yang berubah, digabung di server supaya isian dari HP lain tidak tertimpa */
+function simpan(id,d,tambal){
+  if(!siap){toast('Catatan belum termuat. Coba lagi sebentar.');return false}
+  d?data.set(id,d):data.delete(id);
+  if(!d)for(const f in ed)if(ed[f]===id)batalUbah(f);
+  const lm=pend.get(id)?.tambal,tok={d,tambal:tambal&&(lm||!pend.has(id))?{x:{...lm?.x,...tambal.x}}:null};pend.set(id,tok);
+    antre[id]=(antre[id]||Promise.resolve()).then(async()=>{if(pend.get(id)!==tok)return;let ok=true;const r=layanan.db.doc(id),go=()=>!d?r.delete():tok.tambal&&server.has(id)?r.update(tok.tambal):r.set(d);
+      try{try{await go()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,700+Math.random()*600));await go()}}
+      catch(e){ok=false;if(pend.get(id)===tok){server.has(id)?data.set(id,server.get(id)):data.delete(id)}
+        toast({hilang:'Tidak tersimpan. Catatan ini baru dihapus dari HP lain.',besar:'Tidak tersimpan. Isinya terlalu panjang.',kode:'Tidak tersimpan. Kode keluarga sudah diganti.',sibuk:'Tidak tersimpan. HP lain sedang menyimpan, ulangi sebentar lagi.',server:'Tidak tersimpan. Google menolak, coba lagi beberapa menit lagi.'}[e?.code]||'Tidak tersimpan. Periksa internet lalu ulangi.')}
+      if(pend.get(id)===tok){pend.delete(id);if(ok&&tok.tambal&&server.has(id)){const v=server.get(id);data.set(id,{...v,x:{...v.x,...tok.tambal.x}})}}gambar();return ok});
+  gambar();return true}
+const idBaru=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),baru=d=>simpan(idBaru(),{...d,at:Date.now()});
+
+/* ---------- Ubah catatan: formulir tambah dipakai lagi, terisi data lama ---------- */
+const ed={},ISIAN={fJanji:{jTgl:'tgl',jJam:'jam',jTempat:'tempat'},fTanya:{tIsi:'isi'},fTas:{tasIsi:'isi'},fNama:{nIsi:'isi',nArti:'arti'},fB:{bKg:'kg',bTgl:'tgl'},fD:{dS:'s',dD:'d'},fU:{uBerat:'berat',uDjj:'djj',uTgl:'tgl',uPos:'pos',uCat:'cat'},fL:{lJenis:'j',lTgl:'tgl'},fFoto:{pTgl:'tgl',pCat:'cat'},fKel:{qTgl:'tgl',qHati:'hati',qCat:'cat'},fG:{gKg:'kg',gCm:'cm',gLk:'lk',gTgl:'tgl'}};
+const tombolSimpan=f=>$(f).querySelector('button:not([type=button])');
+function mulaiUbah(f,x){batalUbah(f);ed[f]=x.id;for(const[i,k]of Object.entries(ISIAN[f]))$(i).value=typeof x[k]==='number'?String(x[k]).replace('.',','):x[k]??'';
+  if(f==='fL'){pilihLab();const j=LAB[x.j];$(j.r?'lAngka':j.o?'lPilih':'lTeks').value=j.r?String(x.v).replace('.',','):x.v;$('lNama').value=x.nama||''}
+  if(f==='fKel')pilihKel(x.k);
+  const b=tombolSimpan(f);b.dataset.asli=b.textContent;b.textContent='Simpan perubahan';b.after(el('button',{type:'button',className:'alt',id:f+'Batal',on:()=>{batalUbah(f);b.focus()}},'Batal ubah'));wajahFoto();
+  $(Object.keys(ISIAN[f])[0]).focus();$(f).scrollIntoView({block:'center'})}
+function batalUbah(f){if(!ed[f])return;delete ed[f];$(f).reset();const b=tombolSimpan(f);b.textContent=b.dataset.asli;$(f+'Batal').remove();wajahFoto()}
+function wajahFoto(){const u=!!ed.fFoto;$('hFoto').textContent=u?'Ubah foto':'Tambah foto';$('lPFile').hidden=u;$('pFile').required=!u;$('tUFile').textContent=ed.fU&&satu(ed.fU)?.aset?'Ganti foto USG, kosong berarti tetap':'Foto hasil USG'}
+function simpanIsi(f,d){const id=ed[f];if(!id)return baru(d);if(!simpan(id,{...(satu(id)||{at:Date.now()}),...d}))return false;batalUbah(f);toast('Perubahan tersimpan.');return true}
+function hapus(id,apa){const d=satu(id);if(simpan(id,null))toast(apa+' dihapus.',()=>simpan(id,d))}
+const tombolHapus=(id,apa)=>el('button',{type:'button',className:'kecil','aria-label':'Hapus '+apa,on:()=>hapus(id,apa)},'Hapus');
+const tombolUbah=(f,x,apa)=>el('button',{type:'button',className:'kecil','aria-label':'Ubah '+apa,on:()=>mulaiUbah(f,x)},'Ubah'),aksi=(f,x,apa,...lain)=>el('span',{className:'act'},...lain,tombolUbah(f,x,apa),tombolHapus(x.id,apa));
+function sambung(){
+  layanan.db.pantau((isi,e)=>{if(e&&!siap){gagal=true;return gambar()}
+    server=new Map(isi);data=new Map(isi);for(const[i,k]of pend)k.d?data.set(i,k.d):data.delete(i);
+    putus=!!e;siap=true;gagal=perluKode=false;gambar()},
+    k=>{siap=gagal=putus=false;perluKode=true;$('alamatG').value=layanan.alamat();layar='';rute();data=new Map;server=new Map;$('eMasuk').textContent={kode:'Kode sudah diganti atau salah. Masukkan kode terbaru.',belum:'Penyimpanan belum disiapkan. Jalankan fungsi siapkan di Apps Script dulu.'}[k]||'';gambar()},
+    h=>{layar=h;rute()});
+}
+
+/* ---------- Isi ---------- */
+/* Satu baris per minggu, mulai minggu 3 sampai 41: janin|ibu */
+const JANIN=`Hitungan hamil dimulai dari haid terakhir, jadi pembuahan baru terjadi sekitar minggu 2 sampai 3.|Asam folat sudah dibutuhkan sekarang.
+Bakal janin menempel di dinding rahim. Plasenta mulai terbentuk.|Asam folat paling dibutuhkan sekarang. Hindari alkohol dan asap rokok.
+Terbentuk tiga lapisan sel yang nanti menjadi kulit, saraf, jantung, paru, dan usus.|Tes kehamilan biasanya sudah positif. Buat janji periksa pertama.
+Otak, sumsum tulang belakang, dan jantung mulai terbentuk. Bakal lengan muncul.|Mual sering mulai terasa. Makan sedikit tapi sering.
+Otak dan wajah tumbuh. Bakal kaki muncul.|Kalau muntah terus sampai tidak bisa minum, langsung ke IGD.
+Jari tangan mulai terbentuk. Mata, hidung, dan bibir atas mulai terlihat.|Catat keluhan dan pertanyaan untuk periksa pertama.
+Siku dan jari kaki mulai tampak. Kelopak mata terbentuk.|Tanyakan tes darah, HIV, sifilis, dan hepatitis B kalau belum dilakukan.
+Siku sudah bisa menekuk. Jari tangan dan kaki tidak lagi berselaput.|Lelah itu wajar. Istirahat lebih awal kalau bisa.
+Bakal gigi muncul. Kelopak mata masih menutup rapat.|Minum cukup air dan makan berserat untuk mencegah sembelit.
+Kuku mulai terbentuk. Bentuk wajah makin jelas.|Pastikan periksa pertama dan USG dengan dokter sudah dilakukan.
+Tulang mulai mengeras, terutama tengkorak dan tulang panjang.|Mual sering mulai mereda di sekitar minggu ini.
+Leher makin jelas bentuknya. Kelamin mulai bisa dibedakan.|Tambahan makan naik menjadi sekitar 300 kkal per hari.
+Tulang terus berkembang. Pola rambut di kepala mulai terbentuk.|Minum tablet tambah darah dengan air atau jus jeruk, bukan teh atau kopi.
+Kepala makin tegak dan mata mulai bergerak pelan.|Tanyakan status imunisasi tetanus saat periksa.
+Janin berguling dan berputar. Kuku kaki mulai tumbuh.|Bangun pelan-pelan dari posisi tidur supaya tidak pusing.
+Janin mungkin mulai mendengar suara. Pencernaannya mulai bekerja.|Mulai minggu ini sampai minggu 22 adalah waktu USG anatomi.
+Kulit mulai dilapisi vernix, lapisan lemak pelindung. Ginjal membuat urine.|Gerakan pertama mungkin terasa seperti kedutan halus. Waktunya berbeda pada tiap ibu.
+Setengah perjalanan. Janin punya waktu tidur dan bangun.|Kalau USG anatomi belum dilakukan, tanyakan jadwalnya.
+Rambut halus menutupi tubuh. Janin mulai bisa mengisap, kadang mengisap jempol.|Tidur miring terasa lebih nyaman saat perut membesar.
+Alis dan rambut sudah terlihat.|Minggu terakhir waktu yang pas untuk USG anatomi.
+Garis di telapak tangan dan kaki mulai terbentuk, bakal sidik jari. Mata bergerak cepat saat tidur.|Bengkak mendadak di wajah atau tangan bukan hal biasa. Langsung ke IGD.
+Kulit masih keriput, tipis, dan kemerahan.|Tanyakan tes gula darah, biasanya minggu 24 sampai 28.
+Janin bisa bergerak saat mendengar suara yang dikenal, seperti suara ibunya.|Ajak janin bicara. Pasangan juga bisa ikut.
+Alis dan bulu mata sudah terbentuk.|Pastikan tes gula darah sudah dijadwalkan.
+Saraf terus matang. Lemak bertambah dan kulit mulai lebih halus.|Minggu depan mulai hitung gerakan janin.
+Kelopak mata mulai bisa membuka sebagian. Janin berlatih gerakan napas.|Mulai hitung gerakan janin setiap hari. Tanyakan cek ulang Hb.
+Janin menendang, meregang, dan bisa menggenggam.|Kenali pola gerakannya. Kalau berkurang dari biasanya, periksa hari itu juga.
+Mata bisa membuka lebar. Sebagian janin sudah berambut lebat.|Bahas tempat bersalin dan kendaraan dengan pasangan.
+Sebagian besar perkembangan utama selesai. Berat mulai naik cepat.|Makan porsi kecil tapi sering karena lambung makin tertekan.
+Kuku kaki sudah terlihat. Rambut halus di tubuh mulai rontok.|Mulai isi tas rumah sakit di Persiapan.
+Pupil bereaksi pada cahaya. Tulang mengeras, tetapi tengkorak masih lentur.|Isi nomor bidan dan tempat bersalin di Persiapan.
+Kuku tangan sudah sampai ujung jari.|Siapkan calon pendonor darah dan pembiayaan.
+Ruang gerak makin sempit, tetapi gerakan tetap harus terasa.|Selesaikan isi tas rumah sakit minggu ini.
+Kulit makin halus dan lengan kaki makin berisi. Kebanyakan janin sudah kepala di bawah.|Tanyakan posisi janin saat periksa.
+Genggaman makin kuat. Kepala bisa mulai turun ke panggul.|Kenali kontraksi teratur dan ketuban pecah.
+Sebagian besar rambut halus di tubuh sudah hilang.|Hitung gerakan janin setiap hari sampai lahir.
+Janin cukup bulan. Lemak terus bertambah untuk menjaga hangat setelah lahir.|Pastikan HP terisi dan kendaraan siap kapan saja.
+Siap lahir. HPL hanya perkiraan, banyak bayi lahir sebelum atau sesudahnya.|Tetap periksa sesuai jadwal dokter.
+HPL sudah lewat. Banyak kehamilan melewati HPL beberapa hari.|Hubungi dokter untuk pemantauan. Jangan menunggu sampai minggu 42.`.split('\n').map(x=>x.split('|'));
+/* Median per minggu. Panjang (cm) mulai minggu 8: kepala ke bokong sampai minggu 13, lalu kepala ke tumit. Berat (g) mulai minggu 20. */
+const PANJANG=[1.6,2.3,3.1,4.1,5.4,6.7,14.7,16.7,18.6,20.4,22.2,24,25.7,27.4,29,30.6,32.2,33.7,35.1,36.6,37.9,39.2,40.5,41.8,43,44,45.2,46.3,47.3,48.3,49.2,50.1,51],BERAT=[331,399,478,568,670,785,913,1055,1210,1379,1559,1751,1953,2162,2377,2595,2813,3028,3236,3435,3619];
+/* n: tindak lanjut; tanpa n berarti keluhan yang umum */
+const KEL={h:[['Mual'],['Muntah','Kalau tidak bisa minum sama sekali, ke IGD sekarang.'],['Pusing'],['Sakit kepala','Kalau hebat, tidak hilang, atau pandangan kabur, ke IGD sekarang.'],['Perih lambung'],['Susah tidur'],['Kram kaki'],['Nyeri punggung'],['Sembelit'],['Keputihan'],['Kaki bengkak'],['Nyeri saat kencing','Hubungi bidan atau dokter. Bisa jadi infeksi saluran kemih.'],['Demam','Kalau 38°C atau lebih, hubungi dokter hari ini.'],['Wajah atau tangan bengkak','Bengkak di wajah atau tangan bisa tanda preeklamsia. Ke IGD sekarang.'],['Perdarahan atau bercak','Hubungi dokter sekarang. Kalau darahnya banyak atau disertai nyeri, ke IGD.']],
+b:[['Nyeri jahitan'],['Perut mulas'],['Puting lecet'],['Payudara bengkak'],['Pusing'],['Sakit kepala','Kalau hebat, tidak hilang, atau pandangan kabur, ke IGD sekarang.'],['Susah tidur'],['Sembelit'],['Nyeri punggung'],['Nyeri saat kencing','Hubungi bidan atau dokter. Bisa jadi infeksi saluran kemih.'],['Payudara merah dan nyeri','Hubungi bidan atau dokter hari ini, dan tetap susui bayi kalau bisa.'],['Demam','Kalau 38°C atau lebih, ke fasilitas kesehatan sekarang.'],['Cairan berbau','Bisa jadi infeksi. Ke fasilitas kesehatan sekarang.'],['Wajah atau tangan bengkak','Bisa tanda tekanan darah tinggi setelah lahir. Ke IGD sekarang.'],['Betis bengkak atau nyeri','Bisa tanda gumpalan darah. Ke IGD sekarang.'],['Perdarahan banyak','Kalau satu pembalut penuh dalam satu jam, ke IGD sekarang.']]};
+const catatKel=k=>[...KEL.b,...KEL.h].find(x=>x[0]===k&&x[1])?.[1];
+/* Kepmenkes HK.01.07/MENKES/1450/2026: umur (bulan), keterangan, [kunci, nama] */
+const VAKSIN=[[0,'Dalam 24 jam setelah lahir',[['hb0','Hepatitis B']]],[1,'Polio tetes 1 boleh sejak lahir',[['bcg','BCG'],['opv1','Polio tetes 1']]],[2,'',[['hex1','Heksavalen 1'],['opv2','Polio tetes 2'],['pcv1','PCV 1'],['rv1','Rotavirus 1']]],[3,'',[['hex2','Heksavalen 2'],['opv3','Polio tetes 3'],['pcv2','PCV 2'],['rv2','Rotavirus 2']]],[4,'Rotavirus harus selesai sebelum umur 7 bulan',[['hex3','Heksavalen 3'],['opv4','Polio tetes 4'],['rv3','Rotavirus 3']]],[9,'',[['mr1','Campak rubela 1']]],[10,'Hanya di daerah tertentu, tanyakan puskesmas',[['je','Japanese encephalitis']]],[12,'',[['pcv3','PCV 3']]],[18,'',[['dpt4','DPT lanjutan'],['mr2','Campak rubela 2']]]];
+/* kunci, nama, hari pertama, hari terakhir, keterangan */
+const NIFAS=[['kf1','Kunjungan 1',0,2,'6 sampai 48 jam setelah lahir. Ibu dan bayi.'],['kf2','Kunjungan 2',3,7,'Ibu dan bayi.'],['kf3','Kunjungan 3',8,28,'Ibu dan bayi.'],['kf4','Kunjungan 4',29,42,'Ibu. Bahas juga KB.']];
+/* Buku KIA: batas umur (bulan) dan yang biasanya sudah bisa. Urutan jangan diubah, centang disimpan per nomor. */
+const KEMBANG=[[3,['Mengangkat kepala saat tengkurap','Menatap wajah orang tua','Mengoceh atau membalas ocehan','Tertawa keras','Terkejut mendengar suara keras','Tersenyum saat diajak bicara']],[6,['Berbalik dari telungkup ke telentang','Menahan kepala tegak dan stabil','Menggenggam mainan kecil','Meraih benda di dekatnya','Mengarahkan mata ke benda kecil','Memekik gembira']],[9,['Duduk sendiri','Belajar berdiri dengan kaki menahan sebagian berat','Merangkak meraih mainan','Memindahkan benda dari tangan ke tangan','Mengoceh seperti mamama atau bababa','Mencari mainan yang jatuh','Bermain tepuk tangan atau cilukba']],[12,['Bangkit ke posisi berdiri','Berdiri 30 detik atau berpegangan','Berjalan dengan dituntun','Menirukan bunyi','Bereaksi pada bisikan','Mengenali keluarga dan takut orang asing']],[18,['Berdiri tanpa berpegangan','Membungkuk memungut mainan lalu berdiri lagi','Berjalan mundur lima langkah','Memanggil papa dan mama','Menumpuk dua kubus','Menunjuk yang diinginkan tanpa merengek']],[24,['Berjalan tanpa terhuyung','Menumpuk empat kubus','Memungut benda kecil dengan ibu jari dan telunjuk','Menggelindingkan bola ke sasaran','Menyebut 3 sampai 6 kata yang bermakna','Memegang cangkir dan belajar makan sendiri']]];
+const MPASI=[['6 sampai 8 bulan','Lumat atau saring','Mulai 2 sampai 3 sendok makan, naik bertahap ke setengah mangkuk. 2 sampai 3 kali makan, 1 sampai 2 selingan.'],['9 sampai 11 bulan','Lumat kasar atau cincang halus','Setengah sampai tiga perempat mangkuk. 3 sampai 4 kali makan, 1 sampai 2 selingan.'],['12 sampai 23 bulan','Cincang atau iris, ikut makanan keluarga','Tiga perempat sampai satu mangkuk. 3 sampai 4 kali makan, 1 sampai 2 selingan. Lanjutkan ASI.']];
+/* Standar WHO: parameter L, M, S per umur (hari); L = laki-laki, P = perempuan */
+const WHO={"hari":[0,1,2,3,4,5,6,7,14,21,28,35,42,49,56,63,70,77,84,91,122,152,183,213,244,274,304,335,365,396,426,457,487,517,548,578,609,639,670,700,730],"kgL":[[0.3487,0.3127,0.3029,0.2959,0.2903,0.2855,0.2813,0.2776,0.2581,0.2442,0.2331,0.2237,0.2155,0.2081,0.2014,0.1952,0.1894,0.184,0.1789,0.174,0.1551,0.1396,0.1256,0.1134,0.1019,0.0917,0.0821,0.0729,0.0645,0.0563,0.0487,0.0412,0.0343,0.0276,0.021,0.0149,0.0087,0.0029,-0.0029,-0.0083,-0.0136],[3.346,3.317,3.337,3.363,3.392,3.422,3.454,3.488,3.753,4.06,4.367,4.659,4.93,5.182,5.415,5.632,5.835,6.024,6.202,6.369,7.007,7.508,7.939,8.296,8.62,8.902,9.162,9.414,9.646,9.877,10.094,10.314,10.523,10.729,10.939,11.141,11.348,11.547,11.753,11.951,12.148],[0.14602,0.14693,0.14676,0.14647,0.14611,0.14571,0.14528,0.14483,0.14142,0.13807,0.13497,0.13215,0.1296,0.12729,0.1252,0.1233,0.12157,0.12001,0.1186,0.11732,0.11313,0.11081,0.10957,0.10902,0.10882,0.10881,0.1089,0.10906,0.10925,0.10949,0.10976,0.11008,0.11041,0.11078,0.1112,0.11163,0.11212,0.11261,0.11315,0.11369,0.11425]],"kgP":[[0.3809,0.3259,0.3101,0.2986,0.2891,0.281,0.2737,0.2671,0.2304,0.2024,0.1789,0.1582,0.1395,0.1224,0.1065,0.0918,0.0779,0.0648,0.0525,0.0407,-0.0053,-0.0428,-0.0759,-0.1039,-0.1292,-0.1507,-0.1698,-0.1873,-0.2022,-0.216,-0.2277,-0.2385,-0.2478,-0.2561,-0.2637,-0.2702,-0.2763,-0.2814,-0.2862,-0.2903,-0.294],[3.232,3.196,3.21,3.232,3.256,3.282,3.31,3.339,3.569,3.835,4.099,4.348,4.579,4.795,4.996,5.184,5.362,5.529,5.688,5.839,6.428,6.896,7.302,7.642,7.953,8.226,8.477,8.721,8.946,9.172,9.386,9.604,9.812,10.02,10.232,10.437,10.648,10.852,11.063,11.268,11.474],[0.14171,0.14578,0.14637,0.14657,0.14658,0.14646,0.14626,0.146,0.14339,0.1406,0.13805,0.13583,0.13392,0.13228,0.13087,0.12966,0.12861,0.1277,0.12691,0.12622,0.12401,0.12274,0.12204,0.12178,0.12181,0.12199,0.12222,0.12247,0.12267,0.12283,0.12294,0.12299,0.12303,0.12305,0.12309,0.12315,0.12324,0.12335,0.12351,0.12369,0.12389]],"cmL":[1,[49.884,50.06,50.236,50.412,50.588,50.764,50.939,51.115,52.346,53.391,54.388,55.337,56.236,57.085,57.889,58.654,59.387,60.089,60.761,61.401,63.904,65.891,67.644,69.162,70.622,71.971,73.265,74.546,75.739,76.93,78.045,79.161,80.211,81.234,82.263,83.232,84.207,85.129,86.059,86.939,87.802],[0.03795,0.03785,0.03775,0.03764,0.03754,0.03744,0.03734,0.03723,0.03652,0.03609,0.0357,0.03534,0.03501,0.0347,0.03442,0.03416,0.03392,0.03369,0.03348,0.03329,0.03257,0.03204,0.03165,0.03139,0.03124,0.03117,0.03118,0.03125,0.03137,0.03154,0.03174,0.03197,0.03222,0.03249,0.03279,0.0331,0.03342,0.03375,0.0341,0.03445,0.03479]],"cmP":[1,[49.148,49.317,49.485,49.654,49.823,49.992,50.161,50.33,51.512,52.469,53.381,54.245,55.064,55.841,56.577,57.276,57.944,58.582,59.192,59.777,62.107,64.019,65.751,67.284,68.773,70.146,71.466,72.779,74.005,75.23,76.377,77.526,78.606,79.656,80.712,81.708,82.712,83.659,84.615,85.518,86.401],[0.0379,0.03783,0.03776,0.0377,0.03763,0.03756,0.03749,0.03742,0.03694,0.03669,0.03647,0.03627,0.03609,0.03593,0.03578,0.03564,0.03552,0.0354,0.0353,0.0352,0.03486,0.03463,0.03448,0.03441,0.0344,0.03444,0.03452,0.03464,0.03479,0.03496,0.03514,0.03534,0.03555,0.03576,0.03598,0.0362,0.03643,0.03665,0.03689,0.03711,0.03733]],"lkL":[1,[34.462,34.562,34.662,34.763,34.863,34.963,35.063,35.163,35.865,36.522,37.093,37.601,38.061,38.482,38.872,39.237,39.58,39.903,40.21,40.501,41.64,42.552,43.339,43.979,44.538,45.001,45.4,45.759,46.064,46.342,46.583,46.809,47.009,47.194,47.372,47.534,47.693,47.84,47.985,48.12,48.249],[0.03686,0.03656,0.03625,0.03595,0.03564,0.03533,0.03503,0.03472,0.03258,0.03197,0.03148,0.03107,0.03072,0.03041,0.03014,0.0299,0.02969,0.0295,0.02933,0.02918,0.02868,0.02837,0.02817,0.02804,0.02796,0.02792,0.0279,0.02789,0.02789,0.02789,0.02791,0.02792,0.02795,0.02797,0.028,0.02803,0.02806,0.0281,0.02814,0.02817,0.02821]],"lkP":[1,[33.879,33.975,34.071,34.168,34.264,34.36,34.457,34.553,35.227,35.843,36.376,36.847,37.271,37.658,38.017,38.352,38.667,38.966,39.25,39.521,40.59,41.454,42.208,42.828,43.375,43.831,44.227,44.587,44.894,45.178,45.425,45.658,45.865,46.057,46.243,46.413,46.581,46.737,46.893,47.039,47.18],[0.03496,0.03479,0.03461,0.03444,0.03426,0.03409,0.03391,0.03374,0.03251,0.03231,0.03215,0.03202,0.03191,0.03182,0.03173,0.03166,0.03158,0.03152,0.03146,0.0314,0.03119,0.03102,0.03087,0.03075,0.03063,0.03053,0.03044,0.03035,0.03027,0.03019,0.03012,0.03005,0.02999,0.02993,0.02987,0.02982,0.02977,0.02972,0.02967,0.02962,0.02958]]};
+const UKUR={kg:['Berat','kg',.5,30],cm:['Panjang','cm',30,120],lk:['Lingkar kepala','cm',20,60]};
+const SKRIN=['Nonreaktif','Reaktif'],reaktif=v=>v==='Reaktif'?'Segera bicarakan dengan dokter. Penanganan cepat menurunkan risiko penularan ke bayi.':'';
+/* n: nama, s: satuan, r: rentang angka yang masuk akal, o: pilihan, c: catatan bila perlu dibicarakan */
+const LAB={hb:{n:'Hb',s:'g/dL',r:[3,20],c:(v,t)=>v<7?'Sangat rendah. Hubungi dokter atau ke RS hari ini.':v<(t===2?10.5:11)?`Di bawah batas ${t===2?'10,5':'11'} g/dL. Bicarakan dengan bidan atau dokter.`:''},
+gdp:{n:'Gula darah puasa',s:'mg/dL',r:[30,600],c:(v,t)=>t==='nifas'?v>=100?'Mencapai batas 100 mg/dL. Bicarakan dengan dokter.':'':v>=92?'Mencapai batas 92 mg/dL saat hamil. Bicarakan dengan dokter.':''},
+tt1:{n:'TTGO 75 g, 1 jam',s:'mg/dL',r:[30,600],c:(v,t)=>t!=='nifas'&&v>=180?'Mencapai batas 180 mg/dL. Bicarakan dengan dokter.':''},
+tt2:{n:'TTGO 75 g, 2 jam',s:'mg/dL',r:[30,600],c:(v,t)=>v>=(t==='nifas'?140:153)?`Mencapai batas ${t==='nifas'?140:153} mg/dL. Bicarakan dengan dokter.`:''},
+pro:{n:'Protein urine',o:['Negatif','Trace','+1','+2','+3','+4'],c:v=>v[0]==='+'?'Hubungi bidan atau dokter hari ini. Kalau ada sakit kepala hebat, pandangan kabur, atau nyeri ulu hati, ke IGD sekarang.':''},
+gol:{n:'Golongan darah',o:['A+','B+','AB+','O+','A-','B-','AB-','O-'],c:v=>v.endsWith('-')?'Rhesus negatif. Pastikan dokter tahu, karena mungkin perlu suntikan khusus.':''},
+hiv:{n:'HIV',o:SKRIN,c:reaktif},sif:{n:'Sifilis',o:SKRIN,c:reaktif},hbs:{n:'Hepatitis B (HBsAg)',o:SKRIN,c:reaktif},lain:{n:'Tes lain',c:()=>''}};
+const ENAM=[['K1','Trimester 1',0,13,'Dengan dokter dan USG. Cek darah, HIV, sifilis, hepatitis B.'],['K2','Trimester 2',13,28,'Tensi, tinggi rahim, detak jantung janin.'],['K3','Trimester 2',13,28,'Tanyakan USG anatomi (minggu 18 sampai 22) dan tes gula darah (24 sampai 28).'],['K4','Trimester 3',28,40,'Cek posisi dan pertumbuhan janin.'],['K5','Trimester 3',28,40,'Dengan dokter dan USG, minggu 32 sampai 36. Bahas rencana persalinan.'],['K6','Trimester 3',28,40,'Cek ulang Hb dan kesiapan lahir.']];
+const GIZI={1:['Asam folat adalah prioritas',['Suplemen asam folat 400 mcg per hari, atau dosis dari dokter.','Tambahan makan sekitar 180 kkal: satu pisang dan segelas susu.','Sayur hijau, kacang-kacangan, dan jeruk setiap hari.','Saat mual, coba biskuit kering sebelum bangun dari kasur.']],2:['Zat besi dan kalsium naik',['Tambahan sekitar 300 kkal: telur, segelas susu, dan buah.','Minum tablet tambah darah dengan air atau jus jeruk, jangan dengan teh, kopi, atau susu.','Daging merah matang, ikan, dan tempe untuk zat besi dan protein.','Susu pasteurisasi, yogurt, dan teri untuk kalsium.']],3:['Protein, ikan, dan serat',['Tambahan tetap sekitar 300 kkal, dengan protein sekitar 30 gram lebih banyak.','Ikan rendah merkuri 2 sampai 3 porsi per minggu.','Sayur, buah, dan air untuk mencegah sembelit.','Porsi kecil tapi sering, karena lambung makin tertekan.']]};
+const MAKAN=`Alkohol|hindari|Tidak ada jumlah yang terbukti aman.
+Alpukat|boleh|Sumber folat dan lemak baik.
+Ayam matang|boleh|Masak sampai tidak ada bagian merah muda.
+Bakso dan sosis|batasi|Tinggi garam. Panaskan sampai mengepul.
+Durian|batasi|Tinggi gula dan kalori. Tanyakan dulu kalau ada diabetes.
+Hati ayam atau sapi|batasi|Vitamin A sangat tinggi. Hindari di trimester 1, setelahnya sedikit dan jarang.
+Ikan kembung, lele, salmon matang|boleh|Rendah merkuri, sumber omega-3.
+Ikan hiu, todak, king mackerel|hindari|Merkuri tinggi.
+Jamu dan herbal|hindari|Tanyakan dokter dulu, keamanannya sering belum diketahui.
+Jeruk|boleh|Vitamin C membantu penyerapan zat besi.
+Kacang tanah|boleh|Aman kalau ibu tidak alergi.
+Keju dari susu mentah|hindari|Risiko listeria. Pilih yang berlabel pasteurisasi.
+Kerang matang|batasi|Hanya yang matang sempurna dan dari perairan bersih.
+Kopi|batasi|Total kafein paling banyak 200 mg per hari, sekitar 1 sampai 2 cangkir.
+Kurma|boleh|Tinggi gula, cukup beberapa butir.
+Lalapan mentah|batasi|Cuci di air mengalir. Di luar rumah, pilih sayur matang.
+Madu|boleh|Aman untuk ibu, tetapi jangan untuk bayi di bawah 1 tahun.
+Mi instan|batasi|Tinggi garam. Pakai setengah bumbu, tambah telur dan sayur.
+Minuman bersoda|batasi|Tinggi gula, sebagian mengandung kafein.
+Nanas|boleh|Porsi biasa aman. Bisa memicu asam lambung.
+Pepaya matang|boleh|Membantu mencegah sembelit.
+Pepaya muda|hindari|Getahnya berpotensi memicu kontraksi.
+Sambal dan makanan pedas|boleh|Aman untuk janin. Kurangi kalau perut perih.
+Sate atau steak setengah matang|hindari|Risiko toksoplasma dan bakteri. Masak sampai matang.
+Susu mentah|hindari|Risiko listeria. Pilih pasteurisasi atau UHT.
+Susu UHT dan pasteurisasi|boleh|Sumber kalsium dan protein.
+Sushi ikan mentah|hindari|Risiko bakteri dan parasit. Pilih isian matang.
+Tape|hindari|Fermentasinya menghasilkan alkohol.
+Teh|batasi|Ada kafein. Jangan bersamaan dengan tablet tambah darah.
+Telur matang|boleh|Kuning dan putihnya harus padat.
+Telur setengah matang|hindari|Risiko salmonella.
+Tempe dan tahu matang|boleh|Protein murah dan mudah didapat.
+Tuna|batasi|Pilih tuna kaleng jenis light, dan jangan setiap hari.
+Udang matang|boleh|Rendah merkuri. Pastikan matang.`.split('\n').map(x=>x.split('|'));
+const TAS=['KTP, KK, dan kartu BPJS atau asuransi','Buku KIA dan hasil pemeriksaan','Baju berkancing depan','Kain atau sarung','Pembalut nifas dan celana dalam','Bra menyusui','Perlengkapan mandi','Baju, topi, dan sarung tangan bayi','Popok bayi baru lahir','Selimut dan bedong','Charger HP','Baju ganti dan camilan pendamping'];
+const TUGAS=[['sup','Minum TTD, MMS, atau suplemen dari bidan atau dokter'],['pro','Makan protein di tiap waktu makan'],['say','Sayur dan buah'],['jalan','Jalan santai, kalau dokter tidak melarang']];
+
+/* Buku KIA 2024. Bahan, porsi trimester 1, porsi trimester 2 dan 3, ukuran satu porsi */
+const PORSI=[['Nasi atau makanan pokok',5,6,'3/4 gelas nasi, 3 iris roti putih, atau 2 kentang sedang'],['Protein hewani',4,4,'1 potong sedang ikan atau 1 butir telur'],['Protein nabati',4,4,'1 potong sedang tempe atau 2 potong sedang tahu'],['Sayur',4,4,'1 mangkuk sayur matang tanpa kuah'],['Buah',4,4,'1 potong sedang pisang atau 1 potong besar pepaya'],['Minyak atau lemak',5,5,'1 sendok teh, termasuk santan dan minyak goreng'],['Gula',2,2,'1 sendok makan, termasuk dari kue dan teh manis']];
+/* Lembar pemantauan mingguan: kunci, tanda, true bila harus ke IGD */
+const CEK=[['demam','Demam lebih dari 2 hari'],['kepala','Pusing atau sakit kepala berat',true],['cemas','Sulit tidur atau cemas berlebihan'],['tb','Batuk lebih dari 2 minggu, atau serumah dengan penderita TB'],['gerak','Gerakan bayi tidak ada, atau kurang dari 10 kali dalam 12 jam',true],['perut','Nyeri perut hebat',true],['cairan','Cairan dari jalan lahir sangat banyak atau berbau',true],['kencing','Sakit saat kencing, keputihan, atau gatal di kemaluan'],['diare','Diare 3 kali atau lebih sehari, lebih dari 1 hari']];
+/* Urutan jangan diubah, centang disimpan per nomor */
+const SIAP=['Sudah menanyakan perkiraan tanggal lahir ke bidan atau dokter','Suami atau keluarga siap mendampingi saat periksa dan melahirkan','Tabungan atau dana cadangan','Kartu JKN aktif','Tempat melahirkan dan penolongnya sudah dipilih','KTP, KK, dan keperluan ibu dan bayi','Lebih dari 1 calon pendonor dengan golongan darah sama','Kendaraan siap kapan saja','Stiker P4K terisi dan ditempel di depan rumah','Rencana KB setelah melahirkan'];
+
+/* ---------- Hitungan ---------- */
+const lahir=()=>satu('lahir');
+function hamil(){const p=satu('profil');if(!p?.tgl||p.henti||lahir())return null;const hpl=p.basis==='hpl'?num(p.tgl):num(p.tgl)+280,h=num(ymd())-(hpl-280);return{hpl,h,w:Math.floor(h/7),d:h%7,awal:hpl-280,tri:h<98?1:h<196?2:3}}
+function kawung(w,n=40){const kol=n===40?5:3,k=$('kawung');let s='';for(let i=0;i<n;i++){const f=i>>2,x=32+f%kol*64,y=32+Math.floor(f/kol)*64;s+=`<ellipse class="${w==null||i>w?'kosong':i==w?'kini':'isi'}" rx="9.5" ry="16" transform="translate(${x} ${y}) rotate(${45+i%4*90}) translate(0 -19)"/>`}
+  k.setAttribute('viewBox',`0 0 ${kol*64} 128`);k.style.maxWidth=n===40?'':'340px';k.innerHTML=s;const u=n===40?'minggu':'bulan';k.setAttribute('aria-label',w==null?`Penanda ${n} ${u}, belum terisi`:`${Math.min(w,n)} dari ${n} ${u} terlewati`);$('kKawung').textContent=n===40?'Satu kelopak satu minggu. Satu bunga empat minggu.':'Satu kelopak satu bulan, sampai umur 2 tahun.'}
+const cek=(teks,on,fn)=>el('button',{type:'button',className:'cek','aria-pressed':String(!!on),on:fn},el('span',{},teks));
+const kosong=t=>el('p',{className:'soft'},t);
+const baris=(b,k,...x)=>el('div',{className:'baris'},el('div',{},el('b',{},b),k?el('div',{className:'soft kt'},k):null),...x);
+const awas=t=>el('div',{className:'awas'},t);
+let ubah=false,sub='tendang',triPilih=null,layar='';
+
+const awalHamil=()=>{const p=satu('profil');return p?.tgl?p.basis==='hpl'?num(p.tgl)-280:num(p.tgl):null};
+const tambahBln=(n,m)=>{const d=new Date(n*HARI),a=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m,1),z=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m+1,0)).getUTCDate();return a/HARI+Math.min(d.getUTCDate(),z)-1};
+const blnPenuh=(a,b)=>{let m=0;while(tambahBln(a,m+1)<=b)m++;return m};
+function umur(t){const l=lahir();if(!l)return null;const a=num(l.tgl),b=num(t);if(b<a)return null;const m=blnPenuh(a,b),h=b-a,s=b-tambahBln(a,m);return{h,m,teks:h<28?h+' hari':m<24?(m?m+' bulan':'')+(s?(m?' ':'')+s+' hari':''):Math.floor(m/12)+' tahun'+(m%12?` ${m%12} bulan`:'')}}
+/* Lahir sebelum 37 minggu: tumbuh kembang dihitung dari HPL sampai umur 2 tahun */
+const kurangHari=()=>{const l=lahir(),a=awalHamil();if(!l||a==null)return 0;const h=num(l.tgl)-a;return h<259?280-h:0};
+const mingguDi=t=>{const p=satu('profil');if(!p?.tgl||lahir()&&t>lahir().tgl)return null;const h=num(t)-awalHamil();return h>=0&&h<=315?Math.floor(h/7):null};
+const diMinggu=t=>{const w=mingguDi(t);return tgl(num(t),{day:'numeric',month:'short',year:'numeric'})+(w==null?umur(t)?', umur '+umur(t).teks:'':', minggu '+w)};
+const labCatat=x=>LAB[x.j].c(x.v,(w=>w==null?umur(x.tgl)?'nifas':0:w<14?1:w<28?2:3)(mingguDi(x.tgl))),labNama=x=>x.j==='lain'?x.nama:LAB[x.j].n,labHasil=x=>typeof x.v==='number'?ang(x.v)+' '+LAB[x.j].s:x.v;
+const urutTgl=t=>ambil(t).sort((a,b)=>b.tgl.localeCompare(a.tgl)||b.at-a.at);
+let mLihat=null,sibuk=false,kunciFoto='',kunciUsg='',fotoBuka=null;
+
+/* ---------- Foto: file di penyimpanan aset, dokumen hanya menyimpan id-nya ---------- */
+function gambarFoto(x){const i=el('img',{alt:x.t==='usg'?'Foto hasil USG':x.cat||'Foto kehamilan',width:x.fw,height:x.fh,decoding:'async'});i._id=x.aset;tampak.observe(i);return i}
+const tampak=new IntersectionObserver(E=>{for(const{isIntersecting,target:i}of E)if(isIntersecting){tampak.unobserve(i);const rusak=()=>i.replaceWith(el('span',{className:'rusak'},'Foto tidak bisa dimuat'));i.onerror=rusak;aset.fotoData(i._id).then(d=>i.src='data:image/jpeg;base64,'+d,rusak)}},{rootMargin:'300px'});
+const judulFoto=x=>{const w=mingguDi(x.tgl);return(x.t==='usg'?'USG':'Foto')+(w==null?umur(x.tgl)?' umur '+umur(x.tgl).teks:'':' minggu '+w)};
+const kartuFoto=x=>el('button',{type:'button','aria-label':'Lihat '+judulFoto(x)+', '+tgl(num(x.tgl)),on:()=>bukaFoto(x)},gambarFoto(x),el('span',{},el('b',{},judulFoto(x)),el('br'),tgl(num(x.tgl),{day:'numeric',month:'short',year:'numeric'})));
+function bukaFoto(x){fotoBuka=x;const i=gambarFoto(x);i.id='besar';$('jFoto').textContent=judulFoto(x);isi('wBesar',i);$('kBesar').textContent=[tgl(num(x.tgl)),x.cat].filter(Boolean).join('. ');$('hapusFoto').hidden=$('ubahFoto').hidden=x.t==='usg';$('dFoto').showModal()}
+function tanyaHapus(x){fotoBuka=x;$('tHap').textContent=x.t==='usg'?'Hasil USG dan fotonya akan dihapus dari kedua HP. Ini tidak bisa diurungkan.':'Foto akan dihapus dari kedua HP. Ini tidak bisa diurungkan.';$('dHapus').showModal()}
+async function kecilkan(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw 0;return{b,fw:c.width,fh:c.height}}catch{throw{code:'baca'}}finally{URL.revokeObjectURL(u)}}
+const galatFoto=e=>({baca:'Foto ini tidak bisa dibaca. Coba format JPG atau PNG.',foto:'Foto ini ditolak. Coba foto lain.',server:'Google Drive menolak foto ini. Mungkin penyimpanannya penuh.',kode:'Kode keluarga sudah diganti. Muat ulang halaman.'}[e?.code]||'Foto belum terunggah. Periksa internet lalu ulangi.');
+async function simpanDenganFoto(form,d,f){
+  if(!siap)throw{code:'belum'};
+  const id=ed[form]||idBaru();let up=null,uk=null;
+  if(f){uk=await kecilkan(f);up=await aset.upload(uk.b)}
+  const lama=satu(id),ok=simpan(id,{...(lama||{at:Date.now()}),...d,...(up?{aset:up.id,fw:uk.fw,fh:uk.fh}:{})})&&await antre[id];
+  const buang=up&&(ok?lama?.aset:up.id);if(buang)aset.delete(buang).catch(()=>{});
+  if(ok&&ed[form]===id)batalUbah(form);return!!ok}
+async function kirimFoto(form,tombol,galat,f,d,pesan){const b=$(tombol),teks=b.textContent;$(galat).textContent='';b.disabled=true;if(f)b.textContent='Mengunggah foto…';
+  try{if(await simpanDenganFoto(form,d,f)){$(form).reset();toast(pesan)}}catch(e){$(galat).textContent=e?.code==='belum'?'Catatan belum termuat. Coba lagi sebentar.':galatFoto(e)}finally{b.disabled=false;b.textContent=ed[form]?'Simpan perubahan':b.dataset.asli||teks}}
+async function hapusPermanen(x){if(!simpan(x.id,null)||!await antre[x.id])return;try{await aset.delete(x.aset);toast('Terhapus.')}catch{toast('Catatan terhapus, tetapi file fotonya masih tersimpan.')}}
+function foto(p){
+  const F=[...ambil('foto'),...ambil('usg').filter(x=>x.aset)].sort((a,b)=>b.tgl.localeCompare(a.tgl)||b.at-a.at);
+  $('kFoto').hidden=!siap||!p||ubah;$('fFoto').hidden=!siap;
+  $('infoFoto').textContent=!siap?gagal?'Catatan belum bisa dimuat. Periksa internet.':'Memuat…':'Foto dikecilkan dan data lokasinya dibuang sebelum disimpan.';
+  const k=JSON.stringify([siap,gagal,p?.tgl,p?.basis,p?.henti,lahir(),F]);if(k===kunciFoto)return;kunciFoto=k;
+  isi('fotoBaru',...(p?.henti||lahir()?.henti?[]:F.length?[el('div',{className:'galeri'},...F.slice(0,4).map(kartuFoto))]:[kosong(`Belum ada foto. ${lahir()?'Satu foto bayi tiap bulan sudah cukup.':'Satu foto perut tiap minggu sudah cukup.'}`)]));
+  isi('galeri',!siap?kosong(gagal?'Foto belum bisa dimuat. Periksa internet, sambungan dicoba terus.':'Memuat foto…'):F.length?el('div',{className:'galeri'},...F.map(kartuFoto)):kosong('Belum ada foto. Foto dari hasil USG juga akan muncul di sini.'))}
+function periksa(){
+  const U=urutTgl('usg'),k=JSON.stringify([U,satu('profil'),lahir()]);
+  if(k!==kunciUsg){kunciUsg=k;isi('rU',...(U.length?U.map(x=>{const w=mingguDi(x.tgl),m=x.berat&&BERAT[w-20];
+    const b=baris(diMinggu(x.tgl),null,x.aset?el('span',{className:'act'},tombolUbah('fU',x,'Hasil USG'),el('button',{type:'button',className:'kecil','aria-label':'Hapus USG '+tgl(num(x.tgl)),on:()=>tanyaHapus(x)},'Hapus')):aksi('fU',x,'Hasil USG'));
+    b.firstChild.append(...[x.berat&&`Berat ${ang(x.berat)} g`+(m?` (nilai tengah minggu ${w}: ${ang(Math.round(m/10)*10)} g)`:''),x.djj&&`Detak jantung ${x.djj} per menit`,x.pos&&'Posisi: '+x.pos,x.cat].filter(Boolean).map(t=>el('div',{className:'soft kt'},t)),...(x.aset?[el('button',{type:'button',className:'mini','aria-label':'Lihat foto USG '+tgl(num(x.tgl)),on:()=>bukaFoto(x)},gambarFoto(x))]:[]));return b}):[kosong('Belum ada hasil USG.')]))}
+  const L=urutTgl('lab');isi('rL',...(L.length?L.map(x=>{const c=labCatat(x),b=baris(labNama(x)+': '+labHasil(x),diMinggu(x.tgl),aksi('fL',x,labNama(x)));if(c)b.firstChild.append(el('div',{className:'awas kt',style:'margin-top:6px'},c));return b}):[kosong('Belum ada hasil lab.')]))}
+function pilihLab(){const j=LAB[$('lJenis').value],lain=$('lJenis').value==='lain';$('wNama').hidden=$('wTeks').hidden=!lain;$('wAngka').hidden=!j.r;$('wPilih').hidden=!j.o;$('tAngka').textContent='Hasil ('+j.s+')';if(j.o)isi('lPilih',...j.o.map(o=>el('option',{},o)));$('eL').textContent=''}
+
+/* ---------- Tampilan ---------- */
+function gambar(){
+  const fok=document.activeElement,kunci=fok?.closest?.('[id]')?.id,teksF=fok?.tagName==='BUTTON'&&!fok.id?(fok.getAttribute('aria-label')||fok.textContent):null;
+  $('sinkron').textContent=perluKode?'Belum masuk':gagal||putus?'Belum tersambung':!siap?'Memuat…':pend.size?'Menyimpan…':'Tersinkron';
+  const p=satu('profil'),g=hamil(),l=lahir(),u=l&&!l.henti?umur(ymd()):null;document.body.dataset.mode=l?'bayi':'hamil';
+  $('memuat').hidden=siap||perluKode;$('masuk').hidden=!perluKode;$('memuat').textContent=gagal?'Catatan belum bisa dimuat. Periksa internet, sambungan dicoba terus. Panduan dan Tanda bahaya tetap bisa dibuka.':'Memuat catatan kehamilan…';
+  $('setup').hidden=!siap||!(ubah||!p);$('batalProfil').hidden=!p;$('isiHari').hidden=!siap||!p||ubah||!!p?.henti||!!l;$('isiBayi').hidden=!siap||!u||ubah;if(u&&!ubah)$('setup').hidden=true;
+  $('minggu').textContent=u?(l.nama?l.nama+', ':'')+u.teks:g?`${g.w} minggu`+(g.d?` ${g.d} hari`:''):p?.henti||l?.henti?'Hitungan dihentikan':siap||gagal||perluKode?'Minggu ke berapa?':'Memuat…';
+  isi('ringkas',u?`Lahir ${tgl(num(l.tgl))}`+(l.bb?`, ${ang(l.bb)} gram.`:'.'):g?`Trimester ${g.tri}. HPL ${tgl(g.hpl)}.`:p?.henti||l?.henti?'Catatan lama tetap tersimpan.':perluKode?'Masuk dulu untuk membuka catatan.':'Isi tanggal di bawah untuk mulai menghitung.');
+  isi('sisa',...(u?kurangHari()&&u.m<24?[`Umur koreksi ${Math.max(0,Math.floor((u.h-kurangHari())/7))} minggu, dihitung dari HPL.`]:[]:l?.henti&&siap?[el('button',{type:'button',on(){const{henti,...r}=l;simpan('lahir',r)}},'Tampilkan lagi')]:g?[g.hpl-num(ymd())>0?`${g.hpl-num(ymd())} hari menuju HPL`:g.hpl===num(ymd())?'Hari ini HPL':`${num(ymd())-g.hpl} hari lewat HPL. Hubungi dokter.`]:p?.henti&&siap?[el('button',{type:'button',on(){const{henti,...r}=p;simpan('profil',r)}},'Lanjutkan hitungan')]:[]));
+  if(u)kawung(u.m,24);else kawung(g?.w);if(g)hari(g);if(u)hariBayi(u);foto(p);periksa();jadwal(g);pantau(g);bayi(u);detik();persiapan();panduan(g);kontak();
+  if(kunci&&teksF&&!document.contains(fok)){const c=$(kunci);[...(c?.querySelectorAll('button')||[])].find(b=>(b.getAttribute('aria-label')||b.textContent)===teksF)?.focus()}
+}
+function hari(g){
+  const id='hari-'+ymd(),d=satu(id)||{t:'hari',air:0};$('tglHari').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+  isi('cekHari',...TUGAS.map(([k,t])=>cek(t,d[k],()=>simpan(id,{...(satu(id)||d),[k]:!d[k]}))),...(g.w>=28?[cek('Hitung gerakan janin',ambil('tendang').some(x=>ymd(new Date(x.start))===ymd()),()=>{sub='tendang';ke('pantau');gambar()})]:[]),cek('Catat keluhan, kalau ada',ambil('keluhan').some(x=>x.tgl===ymd()),()=>{sub='keluhan';ke('pantau');gambar()}));
+  kia(g);$('bLahir').hidden=g.w<22;$('airN').textContent=d.air||0;$('airK').disabled=!d.air;
+  const kini=Math.max(3,Math.min(41,g.w)),m=mLihat??kini,[jn,ib]=JANIN[m-3],pj=PANJANG[m-8],br=BERAT[m-20];
+  $('jMinggu').textContent=(m===3?'Minggu 1 sampai 3':m===41?'Minggu 41 ke atas':'Minggu '+m)+(m===kini?', sekarang':'');
+  $('ukuran').hidden=!pj;$('ukuran').textContent=pj?`Rata-rata ${ang(pj)} cm dari kepala ke ${m<14?'bokong':'tumit'}`+(br?`, berat sekitar ${ang(Math.round(br/10)*10)} g`:''):'';
+  $('janin').textContent=jn;$('ibu').textContent=ib;$('mKurang').disabled=m===3;$('mTambah').disabled=m===41;$('mKini').hidden=m===kini;
+  $('mKurang').onclick=()=>{mLihat=m-1;gambar()};$('mTambah').onclick=()=>{mLihat=m+1;gambar()};
+  const n=janjiBerikut();
+  isi('berikut',n?el('p',{},el('b',{},tgl(num(n.tgl),{weekday:'long',day:'numeric',month:'long'})+(n.jam?', '+n.jam:'')),el('br'),n.tempat):el('p',{},'Belum ada janji. ',el('a',{href:'#jadwal'},'Tambah janji periksa')));
+}
+const saranCek=k=>!k.length?'':CEK.some(c=>c[2]&&k.includes(c[0]))?'Ke IGD sekarang. Jangan menunggu jadwal periksa.':'Periksa ke puskesmas atau RS hari ini.',teksCek=x=>x.k.length?CEK.filter(c=>x.k.includes(c[0])).map(c=>c[1]).join('. ')+'.':'Tidak ada tanda.';
+let blnTtd=null;const namaBln=b=>tgl(num(b+'-01'),{month:'long',year:'numeric'}),geserBln=(b,n)=>tglDari(tambahBln(num(b+'-01'),n)).slice(0,7);
+/* Hari yang dihitung: sejak hamil sampai hari ini, di dalam bulan itu */
+function ttdBulan(b){const a=num(b+'-01'),z=tambahBln(a,1)-1,awal=Math.max(a,awalHamil()),akhir=Math.min(z,num(ymd()));let n=0;for(let i=awal;i<=akhir;i++)if(satu('hari-'+tglDari(i))?.sup)n++;return{a,z,awal,akhir,n,dari:Math.max(0,akhir-awal+1)}}
+function kia(g){const b=ymd().slice(0,7),t=ttdBulan(b),c=satu('cek-'+g.w);
+  isi('kia',baris(`TTD ${tgl(num(b+'-01'),{month:'long'})}: ${t.n} dari ${t.dari} hari`,null,el('button',{type:'button',className:'kecil',on(){blnTtd=b;ttd();$('dTtd').showModal()}},'Catatan TTD')),
+    baris('Cek minggu '+g.w,c?teksCek(c):'Belum diisi. Cukup sekali seminggu.',el('button',{type:'button',className:'kecil',on:()=>bukaCek(g.w)},c?'Ubah cek':'Isi cek')),...(c?.k.length?[awas(saranCek(c.k))]:[]));
+  if($('dTtd').open)ttd()}
+function ttd(){const t=ttdBulan(blnTtd);$('tdBulan').textContent=namaBln(blnTtd);$('tdJml').textContent=`${t.n} dari ${t.dari} hari tercatat.`;$('tdKurang').disabled=t.a<=awalHamil();$('tdTambah').disabled=t.z>=num(ymd());
+  const fok=document.activeElement?.dataset?.h;
+  isi('tdHari',...Array.from({length:t.z-t.a+1},(_,i)=>{const h=t.a+i,id='hari-'+tglDari(h),on=!!satu(id)?.sup,b=el('button',{type:'button',disabled:h<t.awal||h>t.akhir,'aria-pressed':String(on),'aria-label':tgl(h,{day:'numeric',month:'long'})+(on?', sudah diminum':', belum dicatat'),on(){const d=satu(id)||{t:'hari',air:0};simpan(id,{...d,sup:!d.sup})}},i+1);b.dataset.h=i;return b}));
+  if(fok)$('tdHari').children[fok]?.focus()}
+let cekMinggu=0;
+function bukaCek(w){cekMinggu=w;const k=satu('cek-'+w)?.k||[];$('jCek').textContent='Cek kondisi minggu '+w;$('cPilih').replaceChildren($('cPilih').querySelector('legend'),...CEK.filter(c=>c[0]!=='gerak'||w>=24||k.includes('gerak')).map(([i,n])=>el('label',{for:'cek'+i},el('input',{type:'checkbox',id:'cek'+i,value:i,checked:k.includes(i)}),n)));awasCek();$('dCek').showModal()}
+const pilihCek=()=>A('#cPilih input:checked').map(i=>i.value),awasCek=()=>{const s=saranCek(pilihCek());isi('awasC',...(s?[awas(s)]:[]))};
+const janjiBerikut=()=>ambil('janji').filter(x=>!x.ok&&num(x.tgl)>=num(ymd())).sort((a,b)=>(a.tgl+a.jam).localeCompare(b.tgl+b.jam))[0];
+const tglDari=n=>new Date(n*HARI).toISOString().slice(0,10),tombolKal=(t,judul)=>el('button',{type:'button',className:'kecil','aria-label':'Tambah ke kalender, '+judul,on:()=>bukaKal({id:'jadwal-'+t+'-'+judul.replace(/[^a-z0-9]+/gi,'-'),tgl:t,jam:'',tempat:'',judul})},'Kalender');
+const lewat=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' menit lalu':Math.floor(m/60)+' jam'+(m%60?` ${m%60} menit`:'')+' lalu'};
+/* Catatan menyusu dan popok: satu dokumen per hari, isi x per nomor acak, null berarti dihapus */
+const log=()=>ambil('log').flatMap(d=>Object.entries(d.x||{}).filter(([,v])=>v).map(([k,v])=>({...v,k,dok:d.id}))).sort((a,b)=>b.at-a.at);
+function tulisLog(dok,k,v){const d=satu(dok)||{t:'log',x:{}};return simpan(dok,{...d,x:{...d.x,[k]:v}},{x:{[k]:v}})}
+const catat=v=>tulisLog('log-'+ymd(new Date(v.at)),idBaru(),v);
+const hapusLog=(x,apa)=>el('button',{type:'button',className:'kecil','aria-label':'Hapus '+apa+' '+jam(x.at),on(){const{k,dok,...v}=x;if(tulisLog(dok,k,null))toast(apa+' dihapus.',()=>tulisLog(dok,k,v))}},'Hapus');
+const minum=x=>x.j==='susu'||x.j==='botol',sesi=x=>x.j==='botol'?`${ang(x.ml)} ml`:`${x.s}, ${Math.max(1,Math.round(x.dur/60))} menit`;
+const namaPopok=x=>x.p&&x.b?'Pipis dan BAB':x.p?'Pipis':'BAB';
+function hariBayi(u){
+  const L=log(),S=L.filter(minum),h=L.filter(x=>ymd(new Date(x.at))===ymd()),z=S[0];
+  isi('hariBayi',baris(z?'Menyusu terakhir '+lewat(z.at+(z.dur||0)*1000):'Belum ada catatan menyusu',`${h.filter(minum).length} kali hari ini`+(z?'. Terakhir: '+sesi(z):'')),baris(`${h.filter(x=>x.p).length} kali pipis, ${h.filter(x=>x.b).length} kali BAB`,'Popok hari ini'));
+  const n=janjiBerikut(),im=satu('imun')||{},a=num(lahir().tgl),V=VAKSIN.filter(([m])=>m!==10).map(([m,,V])=>[tambahBln(a,m),V.filter(([k])=>!im[k]).map(x=>x[1])]).filter(([,n])=>n.length),kini=num(ymd()),telat=V.filter(([t])=>t<=kini).flatMap(([,n])=>n),v=V.find(([t])=>t>kini),kf=NIFAS.find(([k,,,b])=>!im[k]&&u.h<=b),r=[];
+  if(n)r.push(baris(tgl(num(n.tgl),{weekday:'long',day:'numeric',month:'long'})+(n.jam?', '+n.jam:''),n.tempat));
+  if(kf)r.push(baris(kf[1]+' ibu nifas',(u.h<kf[2]?tgl(a+kf[2],{day:'numeric',month:'long'})+' sampai ':'Paling lambat ')+tgl(a+kf[3],{day:'numeric',month:'long'})));
+  if(telat.length)r.push(baris('Imunisasi: '+(telat.length>4?telat.length+' vaksin belum dicatat':telat.join(', ')),'Sudah waktunya. Tanyakan jadwal posyandu atau puskesmas.'));
+  if(v)r.push(baris('Imunisasi: '+v[1].join(', '),tgl(v[0]),tombolKal(tglDari(v[0]),'Imunisasi bayi')));
+  isi('berikutBayi',...(r.length?r:[kosong('Tidak ada jadwal yang menunggu.')]),el('a',{href:'#jadwal',style:'display:inline-block;padding:10px 0'},'Buka jadwal'));
+}
+let lihatHamil=false,ukur='kg',rentang=null,kunciKel='',imunBuka=null;
+function pilihKel(P=[]){const m=lahir()?'b':'h',D=[...new Set([...KEL[m].map(x=>x[0]),...P])];$('qPilih').replaceChildren($('qPilih').querySelector('legend'),...D.map((k,i)=>el('label',{for:'kel'+i},el('input',{type:'checkbox',id:'kel'+i,value:k,checked:P.includes(k)}),k)))}
+const lms=(u,jk,h)=>{const H=WHO.hari,D=WHO[u+jk];if(h<0||h>H.at(-1))return null;let i=0;while(i<H.length-2&&H[i+1]<=h)i++;const t=(h-H[i])/(H[i+1]-H[i]),c=a=>a===1?1:a[i]*(1-t)+a[i+1]*t;return D.map(c)};
+const garis=([l,m,s],z)=>m*(1+l*s*z)**(1/l),skor=([l,m,s],y)=>((y/m)**l-1)/(l*s),hariTumbuh=t=>num(t)-num(lahir().tgl)-kurangHari();
+function nilaiTumbuh(x,seb){const l=lahir(),h=hariTumbuh(x.tgl),c=[];let ada=false;
+  for(const u in UKUR){if(x[u]==null)continue;const p=lms(u,l.jk,h);if(!p)continue;ada=true;const z=skor(p,x[u]),n=UKUR[u][0];
+    if(z<-3)c.push(n+' jauh di bawah rentang normal. Periksakan ke puskesmas atau dokter secepatnya.');else if(z<-2)c.push(n+' di bawah rentang normal. Periksakan ke puskesmas atau dokter.');else if(u==='kg'&&z>1)c.push('Berat di atas rentang normal untuk umurnya. Tanyakan saat penimbangan berikutnya.');else if(u==='lk'&&z>2)c.push('Lingkar kepala di atas rentang normal. Periksakan ke dokter.')}
+  const a=num(l.tgl);if(seb&&x.kg!=null&&num(seb.tgl)-a>=14&&(x.kg<seb.kg||x.kg===seb.kg&&num(x.tgl)-num(seb.tgl)>=25))c.push(`Berat tidak naik sejak ${tgl(num(seb.tgl),{day:'numeric',month:'short'})}. Bawa ke posyandu atau puskesmas.`);
+  if(x.kg!=null&&l.bb&&num(x.tgl)-a>=14&&x.kg<l.bb/1000)c.push('Berat belum kembali ke berat lahir setelah 2 minggu. Hubungi bidan atau dokter.');
+  return{c,ada}}
+function bayi(u){
+  const mode=lahir()?'b':'h';if(kunciKel!==mode){kunciKel=mode;if(!ed.fKel)pilihKel()}
+  $('nPersiapan').textContent=u||lahir()?'Data':'Persiapan';$('hPersiapan').textContent=lahir()?'Kontak dan data':'Persiapan lahiran';$('hRencana').textContent=lahir()?'Nomor penting':'Rencana persalinan';
+  /* keluhan */
+  const Q=urutTgl('keluhan'),k0=Q[0]?.tgl===ymd()?Q.filter(x=>x.tgl===ymd()).flatMap(x=>x.k||[]):[],batas=tglDari(num(ymd())-13),sedih=new Set(Q.filter(x=>x.tgl>=batas&&['Cemas','Sedih'].includes(x.hati)).map(x=>x.tgl)).size;
+  isi('awasL',...[...new Set(k0)].filter(catatKel).map(k=>awas(k+'. '+catatKel(k))),...(sedih>=5?[awas(`Cemas atau sedih tercatat ${sedih} hari dalam 2 minggu terakhir. Ceritakan ke bidan atau dokter, ini bisa ditangani.`)]:[]));
+  isi('rQ',...(Q.length?Q.slice(0,60).map(x=>{const b=baris([...(x.k||[]),x.hati].filter(Boolean).join(', ')||'Catatan',diMinggu(x.tgl),aksi('fKel',x,'Keluhan'));if(x.cat)b.firstChild.append(el('div',{className:'kt',style:'white-space:pre-line'},x.cat));return b}):[kosong('Belum ada keluhan tercatat.')]));
+  const M=ambil('cek').sort((a,b)=>b.w-a.w);$('wM').hidden=!M.length&&!!lahir();isi('rM',...(M.length?M.map(x=>baris('Minggu '+x.w,teksCek(x),tombolHapus(x.id,'Cek minggu '+x.w))):[kosong('Belum ada cek mingguan. Isi dari Hari ini.')]));
+  if(!lahir())return;
+  const l=lahir(),a=num(l.tgl),kini=num(ymd()),h=kini-a,im=satu('imun')||{};
+  /* menyusu dan popok */
+  const L=log(),S=L.filter(minum),P=L.filter(x=>x.j==='popok'),ak=satu('aktif-susu'),z=S.find(x=>x.j==='susu'),t24=x=>Date.now()-x.at<HARI,akhir=S[0]&&S[0].at+(S[0].dur||0)*1000;
+  $('tapSusu').hidden=$('batalSusu').hidden=!ak;$('pilihSisi').hidden=!!ak;if(ak)isi('tapSusu','Selesai menyusu',el('small',{id:'jamS'},''));
+  isi('infoS',ak?`Menyusu di ${ak.sisi.toLowerCase()}, mulai ${new Date(ak.start).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}.`:S.length?`${S.filter(t24).length} kali dalam 24 jam terakhir. Terakhir ${lewat(akhir)}.`+(z?` Berikutnya mulai dari ${z.s==='Kiri'?'kanan':'kiri'}.`:'')+(h<28&&Date.now()-akhir>108e5?' Sudah lebih dari 3 jam, bangunkan bayi untuk menyusu.':''):'Ketuk sisi yang dipakai saat bayi mulai menyusu.');
+  isi('rS',...(S.length?S.slice(0,40).map(x=>baris(sesi(x),jam(x.at),hapusLog(x,'Menyusu'))):[kosong('Belum ada catatan menyusu.')]));
+  const p24=P.filter(t24);isi('infoP',el('b',{},`${p24.filter(x=>x.p).length} pipis dan ${p24.filter(x=>x.b).length} BAB`),' dalam 24 jam terakhir.');
+  isi('rP',...(P.length?P.slice(0,40).map(x=>baris(namaPopok(x),jam(x.at),hapusLog(x,'Popok'))):[kosong('Belum ada catatan popok.')]));
+  /* tumbuh */
+  const awal={tgl:l.tgl,kg:l.bb?l.bb/1000:null,cm:l.pb,lk:l.lk},G=ambil('tumbuh').sort((x,y)=>x.tgl.localeCompare(y.tgl)||x.at-y.at),teksU=x=>[x.kg!=null&&ang2(x.kg)+' kg',x.cm!=null&&ang(x.cm)+' cm',x.lk!=null&&'kepala '+ang(x.lk)+' cm'].filter(Boolean).join(', ');
+  const R=G.map((x,i)=>{const n=nilaiTumbuh(x,G.slice(0,i).reverse().find(y=>y.kg!=null)),b=baris(teksU(x),diMinggu(x.tgl)+(n.ada&&!n.c.length?'. Dalam rentang normal':''),aksi('fG',x,'Ukuran'));if(n.c.length)b.firstChild.append(...n.c.map(c=>el('div',{className:'awas kt',style:'margin-top:6px'},c)));return b}).reverse();
+  isi('rG',...R,...(teksU(awal)?[baris(teksU(awal),'Saat lahir')]:R.length?[]:[kosong('Belum ada ukuran. Timbang tiap bulan di posyandu.')]));
+  $('infoG').textContent=(kurangHari()?'Bayi lahir sebelum 37 minggu, jadi kurva dihitung dari HPL. ':'')+'Garis tebal nilai tengah WHO, garis putus batas bawah dan atas rentang normal. Kurva sampai umur 2 tahun.';
+  A('#ukur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===ukur));kurva([awal,...G]);
+  /* imunisasi dan kunjungan */
+  const cekT=(k,n)=>cek(n+(im[k]?', '+tgl(num(im[k]),{day:'numeric',month:'short',year:'numeric'}):''),im[k],()=>bukaImun(k,n));
+  isi('imun',...VAKSIN.map(([m,ket,V])=>{const t=tambahBln(a,m),belum=V.some(([k])=>!im[k]),telat=belum&&m!==10&&kini>=(m?tambahBln(a,m+1):a+2);
+    return el('div',{className:'k'+(belum?'':' lalu')},el('b',{},String(m)),el('div',{},el('b',{},m?m+' bulan':'Saat lahir'),el('div',{className:'soft kt'},tgl(t)+(ket?'. '+ket:'')+'.'),telat?el('div',{className:'kt'},el('b',{},'Belum dicatat semua. Kalau memang terlewat, tanyakan imunisasi kejar ke puskesmas.')):null,...V.map(([k,n])=>cekT(k,n)),belum&&t>kini?tombolKal(tglDari(t),'Imunisasi bayi '+m+' bulan'):null))}),el('p',{className:'soft kt',style:'margin-top:10px'},'Heksavalen berisi DPT, hepatitis B, Hib, dan polio suntik. Vaksin tambahan di luar program bisa ditanyakan ke dokter anak.'));
+  isi('nifas',...NIFAS.map(([k,n,x,y,ket],i)=>el('div',{className:'k'+(im[k]?' lalu':'')},el('b',{},String(i+1)),el('div',{},el('b',{},tgl(a+x,{day:'numeric',month:'short'})+' sampai '+tgl(a+y,{day:'numeric',month:'short',year:'numeric'})),el('div',{className:'soft kt'},ket),!im[k]&&h>y?el('div',{className:'kt'},el('b',{},'Belum dicatat. Kalau memang terlewat, periksa secepatnya.')):null,cekT(k,n)))));
+  /* perkembangan */
+  const mk=blnPenuh(a,Math.max(a,kini-(h<730?kurangHari():0))),ri=rentang??Math.max(0,KEMBANG.findIndex(x=>mk<x[0])),rr=mk>=24&&rentang==null?5:ri,[btas,D]=KEMBANG[rr],kb=satu('kembang')||{t:'kembang'};
+  $('jKembang').textContent=`Umur ${rr?KEMBANG[rr-1][0]:0} sampai ${btas} bulan`;$('pKurang').disabled=!rr;$('pTambah').disabled=rr===5;$('pKurang').onclick=()=>{rentang=rr-1;gambar()};$('pTambah').onclick=()=>{rentang=rr+1;gambar()};
+  isi('kembang',...D.map((n,i)=>cek(n,kb[btas+'-'+i],()=>{const o=satu('kembang')||kb,q=btas+'-'+i;simpan('kembang',{...o,[q]:!o[q]})})));
+  const kr=D.filter((_,i)=>!kb[btas+'-'+i]).length;isi('infoKembang',mk>=btas&&kr?awas(`${kr} kemampuan belum dicentang. Kalau memang belum bisa, bawa ke puskesmas atau dokter.`):`Kalau ada yang belum bisa saat umur ${btas} bulan, bawa ke puskesmas atau dokter.`);
+  isi('mpasi',...MPASI.map(([x,y,t])=>baris(x+'. '+y,t)));
+}
+const ang2=n=>n.toLocaleString('id-ID',{maximumFractionDigits:2});
+function kurva(D){const s=$('kurva'),W=s.clientWidth,l=lahir();if(!W||!l)return;
+  const T=D.filter(x=>x[ukur]!=null).map(x=>[hariTumbuh(x.tgl),x[ukur]]).filter(([h])=>h>=0&&h<=730),X1=Math.min(730,Math.max(183,Math.ceil(Math.max(0,hariTumbuh(ymd()),...T.map(t=>t[0]))/91+.5)*91)),atas=ukur==='kg'?1:2;
+  const H=[];for(let h=0;h<=X1;h+=X1/60)H.push(h);const G=[-2,0,atas].map(z=>H.map(h=>garis(lms(ukur,l.jk,h),z)));
+  const lo=Math.floor(Math.min(G[0][0],...T.map(t=>t[1]))),hi=Math.ceil(Math.max(G[2].at(-1),...T.map(t=>t[1]))),X=h=>34+h/X1*(W-46),Y=v=>228-(v-lo)/(hi-lo)*214,L=(a,y)=>a.map((h,i)=>X(h).toFixed(1)+','+Y(y[i]).toFixed(1)).join(' '),lkh=Math.max(1,Math.ceil((hi-lo)/5)),bl=X1/30.4375,lb=bl>12?6:bl>7?3:1;let o='';
+  for(let v=lo;v<=hi;v+=lkh)o+=`<line x1="34" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".3"/><text x="0" y="${Y(v)+5}">${v}</text>`;
+  for(let m=0;m<=bl+.1;m+=lb)o+=`<text x="${Math.min(W-12,X(m*30.4375))}" y="250" text-anchor="${m?'middle':'start'}">${m}${m?'':' bln'}</text>`;
+  o+=`<polygon points="${L(H,G[0])} ${L([...H].reverse(),[...G[2]].reverse())}" fill="var(--main)" fill-opacity=".1"/>`+G.map((y,i)=>`<polyline fill="none" stroke="var(--soft)" stroke-width="${i===1?2:1.5}" ${i===1?'':'stroke-dasharray="5 4"'} points="${L(H,y)}"/>`).join('');
+  if(T.length>1)o+=`<polyline fill="none" stroke="var(--main)" stroke-width="3" points="${T.map(([h,v])=>X(h)+','+Y(v)).join(' ')}"/>`;o+=T.map(([h,v])=>`<circle cx="${X(h)}" cy="${Y(v)}" r="5" fill="var(--main)"/>`).join('');
+  s.innerHTML=o;const z=T.at(-1);s.setAttribute('aria-label',`Kurva ${UKUR[ukur][0].toLowerCase()} menurut umur.`+(z?` Ukuran terakhir ${ang2(z[1])} ${UKUR[ukur][1]}.`:' Belum ada ukuran.'))}
+function bukaImun(k,n){imunBuka=k;const v=(satu('imun')||{})[k];$('jImun').textContent=n;$('iTgl').value=v||ymd();$('eI').textContent='';$('hapusImun').hidden=!v;$('dImun').showModal()}
+function bukaLahir(){const l=lahir(),t=v=>v==null?'':String(v).replace('.',',');$('hTgl').value=l?.tgl||'';$('hNama').value=l?.nama||'';$('hJk').value=l?.jk||'';$('hBb').value=t(l?.bb);$('hPb').value=t(l?.pb);$('hLk').value=t(l?.lk);$('eLah').textContent='';$('hapusLahir').hidden=!l;$('iLahir').textContent=l?'':'Tampilan berganti ke mode bayi. Semua catatan hamil tetap tersimpan.';$('dLahir').showModal()}
+function jadwal(g){
+  const j=ambil('janji').sort((a,b)=>(a.tgl+a.jam).localeCompare(b.tgl+b.jam));
+  isi('janji',...(j.length?j.map(x=>el('div',{className:'baris'},el('div',{},cek(tgl(num(x.tgl),{weekday:'short',day:'numeric',month:'short'})+(x.jam?', '+x.jam:'')+'. '+x.tempat+(x.ok?' (selesai)':num(x.tgl)<num(ymd())?' (sudah lewat)':''),x.ok,()=>{const{id,...r}=x;simpan(id,{...r,ok:!x.ok})})),aksi('fJanji',x,'Janji',num(x.tgl)>=num(ymd())&&!x.ok?el('button',{type:'button',className:'kecil','aria-label':'Tambah ke kalender, '+x.tempat,on:()=>bukaKal(x)},'Kalender'):null))):[kosong('Belum ada janji. Isi tanggal dan tempat di bawah.')]));
+  const t=ambil('tanya').sort((a,b)=>a.at-b.at);
+  isi('tanya',...(t.length?t.map(x=>el('div',{className:'baris'},el('div',{},cek(x.isi,x.ok,()=>{const{id,...r}=x;simpan(id,{...r,ok:!x.ok})})),aksi('fTanya',x,'Pertanyaan'))):[kosong('Catat di sini begitu teringat, lalu buka saat periksa.')]));
+  const e=satu('enam')||{t:'enam'},now=g?.h/7;
+  isi('enam',...ENAM.map(([k,tr,a,b,ket])=>{const rent=g?tgl(g.awal+a*7,{day:'numeric',month:'short'})+' sampai '+tgl(g.awal+b*7-(b<40?1:0),{day:'numeric',month:'short',year:'numeric'}):tr;const telat=g&&!e[k]&&now>=b;
+    return el('div',{className:'k'+(e[k]?' lalu':'')},el('b',{},k),el('div',{},el('b',{},g?tr:'Periksa '+k),el('div',{className:'kt soft'},rent+'. '+ket),telat?el('div',{className:'kt'},el('b',{},'Belum ditandai. Kalau memang terlewat, periksa secepatnya.')):null,cek(e[k]?'Sudah, ditandai '+tgl(num(e[k]),{day:'numeric',month:'short'}):'Tandai sudah periksa',e[k],()=>{const c={...(satu('enam')||e)};c[k]?delete c[k]:c[k]=ymd();simpan('enam',c)})))}));
+}
+function pantau(g){
+  const mb=!!lahir()&&!lihatHamil;$('sub').classList.toggle('b',mb);A('#sub button').forEach(b=>b.hidden=!!b.dataset.m&&b.dataset.m!==(mb?'b':'h'));if($('sub').querySelector(`[data-s=${sub}]`).hidden)sub=mb?'susu':'tendang';
+  $('gantiCatatan').hidden=!lahir();$('gantiCatatan').textContent=lihatHamil?'Kembali ke catatan bayi':'Lihat catatan masa hamil';
+  A('#sub button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sub));A('[data-p]').forEach(x=>x.hidden=x.dataset.p!==sub);
+  /* gerakan */
+  const a=satu('aktif-tendang'),n=a?.taps.length||0,T=ambil('tendang').sort((x,y)=>y.start-x.start);
+  $('infoT').textContent=g&&g.w<28?'Hitungan rutin biasanya mulai minggu 28. Sebelum itu, polanya belum teratur.':'Pilih waktu saat janin biasanya aktif. Ketuk setiap kali terasa gerakan, sampai 10.';
+  isi('tapTendang',...(a?[n+' dari 10',el('small',{id:'jamT'},'')]:['Mulai hitung',el('small',{},'Ketuk saat siap')]));$('undoT').disabled=!n;$('selesaiT').disabled=!a;
+  isi('rT',...(T.length?T.slice(0,30).map(x=>baris(`${x.n} gerakan dalam ${Math.max(1,Math.round((x.end-x.start)/6e4))} menit`,jam(x.start),tombolHapus(x.id,'Hitungan'))):[kosong('Belum ada hitungan.')]));
+  /* kontraksi */
+  const k=satu('aktif-kontraksi'),K=ambil('kontraksi').sort((x,y)=>y.start-x.start);
+  $('infoK').textContent=g&&g.w<37?'Kehamilan belum 37 minggu. Kalau kontraksi teratur, jangan menunggu: langsung ke IGD atau hubungi dokter.':'Ketuk saat kontraksi mulai, ketuk lagi saat reda.';
+  isi('tapKon',...(k?['Sudah reda',el('small',{id:'jamK'},'')]:['Kontraksi mulai',el('small',{},'Ketuk begitu terasa kencang')]));
+  isi('rK',...(K.length?K.slice(0,40).map((x,i)=>baris('Selama '+dur(x.dur),jam(x.start)+(K[i+1]?`, jarak ${Math.round((x.start-K[i+1].start)/6e4)} menit`:''),tombolHapus(x.id,'Kontraksi'))):[kosong('Belum ada kontraksi tercatat.')]));
+  const R=K.filter(x=>Date.now()-x.start<36e5),jr=R.length>1?(R[0].start-R.at(-1).start)/6e4/(R.length-1):0,rt=R.length?R.reduce((s,x)=>s+x.dur,0)/R.length:0;
+  isi('ringK',...(R.length?[el('p',{},`Satu jam terakhir: ${R.length} kontraksi, rata-rata ${dur(Math.round(rt))}`+(jr?`, jarak ${ang(jr)} menit.`:'.'))]:[]));
+  isi('awasK',...(g&&g.w<37&&R.length>=4?[awas('Empat kontraksi atau lebih dalam satu jam sebelum 37 minggu. Pergi ke IGD sekarang.')]:R.length>=6&&jr<=5.5&&rt>=50?[awas('Kontraksi sudah rapat dan sekitar satu menit. Berangkat ke tempat bersalin, atau telepon bidan sekarang.')]:R.length>=3&&jr<=5.5?[awas('Jarak kontraksi mulai rapat. Telepon bidan atau dokter.')]:[]));
+  /* berat */
+  const p=satu('profil'),B=ambil('berat').sort((x,y)=>x.tgl.localeCompare(y.tgl)||x.at-y.at),z=B.at(-1);let r='';
+  if(p?.tb&&p?.bb0){const i=p.bb0/(p.tb/100)**2,q=i<18.5?'12,5 sampai 18':i<25?'11,5 sampai 16':i<30?'7 sampai 11,5':'5 sampai 9';r=`Dengan IMT awal ${ang(i)}, kenaikan total yang umum dianjurkan ${q} kg untuk janin tunggal. Bidan atau dokter menentukan target Anda.`}
+  isi('ringB',z?el('p',{className:'angka'},ang(z.kg)+' kg'):kosong('Belum ada berat tercatat. Timbang seminggu sekali, pagi hari.'),...(z&&p?.bb0?[el('p',{},(z.kg>=p.bb0?'Naik ':'Turun ')+ang(Math.abs(z.kg-p.bb0))+' kg dari sebelum hamil.')]:[]),el('p',{className:'soft kt'},r||'Isi tinggi dan berat awal lewat Ubah tanggal di Hari ini untuk melihat kisaran kenaikan.'));
+  isi('rB',...(B.length?[...B].reverse().map(x=>baris(ang(x.kg)+' kg',tgl(num(x.tgl)),aksi('fB',x,'Berat'))):[kosong('Belum ada berat tercatat.')]));grafik(B);
+  /* tensi */
+  const D=ambil('tensi').sort((x,y)=>y.at-x.at),v=D[0];
+  isi('awasD',...(v&&Date.now()-v.at<HARI?(v.s>=160||v.d>=110?[awas(`${v.s}/${v.d} sangat tinggi. Pergi ke IGD sekarang.`)]:v.s>=140||v.d>=90?[awas(`${v.s}/${v.d} di atas batas. Hubungi bidan atau dokter hari ini. Kalau ada sakit kepala hebat, pandangan kabur, atau nyeri ulu hati, ke IGD sekarang.`)]:[]):[]));
+  isi('rD',...(D.length?D.map(x=>baris(`${x.s}/${x.d}`,jam(x.at)+(x.s>=140||x.d>=90?', di atas batas':''),aksi('fD',x,'Tensi'))):[kosong('Belum ada tensi tercatat.')]));detik();
+}
+function grafik(B){const s=$('grafik'),W=s.clientWidth;s.toggleAttribute('hidden',B.length<2);if(B.length<2||!W){s.innerHTML='';return}
+  const x=B.map(b=>num(b.tgl)),y=B.map(b=>b.kg),x0=Math.min(...x),x1=Math.max(...x),lo=Math.min(...y)-1,hi=Math.max(...y)+1,X=v=>44+(x1>x0?(v-x0)/(x1-x0):.5)*(W-64),Y=v=>150-(v-lo)/(hi-lo)*130;
+  s.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<line x1="44" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".4"/><text x="0" y="${Y(v)+5}">${ang(v)}</text>`).join('')+`<polyline fill="none" stroke="var(--main)" stroke-width="3" points="${B.map((b,i)=>X(x[i])+','+Y(y[i])).join(' ')}"/>`+B.map((b,i)=>`<circle cx="${X(x[i])}" cy="${Y(y[i])}" r="4.5" fill="var(--main)"/>`).join('')+`<text x="44" y="180">${tgl(x0,{day:'numeric',month:'short'})}</text>`+(x1>x0?`<text x="${W}" y="180" text-anchor="end">${tgl(x1,{day:'numeric',month:'short'})}</text>`:'')}
+function detik(){const a=satu('aktif-tendang'),k=satu('aktif-kontraksi'),l=t=>Math.max(0,Math.floor((Date.now()-t)/1000));
+  if(a&&$('jamT')){const s=l(a.start);$('jamT').textContent=(s>=3600?Math.floor(s/3600)+' jam ':'')+Math.floor(s%3600/60)+' menit '+s%60+' detik'}
+  const lama=a&&l(a.start)>=7200;if(lama&&!$('awasT').firstChild)isi('awasT',awas('Sudah 2 jam dan belum 10 gerakan. Hubungi bidan atau pergi ke RS sekarang untuk diperiksa.'));if(a&&!lama||!a&&$('awasT').dataset.simpan!=='1')isi('awasT');
+  const sa=satu('aktif-susu');if(sa&&$('jamS'))$('jamS').textContent=dur(l(sa.start));
+  if(k&&$('jamK'))$('jamK').textContent=dur(l(k.start))}
+setInterval(detik,1000);
+function persiapan(){const sp=satu('siap')||{t:'siap'};isi('siapL',...SIAP.map((t,i)=>cek(t,sp['b'+i],()=>{const o=satu('siap')||sp;simpan('siap',{...o,['b'+i]:!o['b'+i]})})));$('nSiap').textContent=SIAP.filter((_,i)=>sp['b'+i]).length+' dari '+SIAP.length+' sudah siap. Mulai dari trimester 2.';
+  const c=satu('tas')||{t:'tas'},x=ambil('barang').sort((a,b)=>a.at-b.at);
+  isi('tas',...TAS.map((t,i)=>cek(t,c['b'+i],()=>{const o=satu('tas')||c;simpan('tas',{...o,['b'+i]:!o['b'+i]})})),...x.map(b=>el('div',{className:'baris'},el('div',{},cek(b.isi,b.ok,()=>{const{id,...r}=b;simpan(id,{...r,ok:!b.ok})})),aksi('fTas',b,'Barang'))));
+  $('nTas').textContent=TAS.filter((_,i)=>c['b'+i]).length+x.filter(b=>b.ok).length+' dari '+(TAS.length+x.length)+' sudah masuk tas. Siapkan sebelum minggu 36.';
+  const n=ambil('nama').sort((a,b)=>(b.suka?1:0)-(a.suka?1:0)||a.at-b.at);
+  isi('nama',...(n.length?n.map(b=>baris(b.isi,b.arti,aksi('fNama',b,'Nama',el('button',{type:'button',className:'kecil','aria-pressed':String(!!b.suka),'aria-label':(b.suka?'Batal favorit ':'Jadikan favorit ')+b.isi,on(){const{id,...r}=b;simpan(id,{...r,suka:!b.suka})}},b.suka?'Favorit ✓':'Favoritkan')))):[kosong('Belum ada calon nama.')]));
+  for(const[f,[id,K]]of Object.entries(DOK)){const r=satu(id);if(r&&!$(f).contains(document.activeElement)&&!$(f).dataset.ubah)for(const i of K)$(i).value=r[i]||''}
+  const gol=urutTgl('lab').find(x=>x.j==='gol');isi('mGol',...(gol?['Golongan darah: ',el('b',{},gol.v),', dari hasil lab.']:['Golongan darah diambil dari hasil lab. ',el('a',{href:'#pantau',on:()=>{sub='lab';gambar()}},'Catat di Pantau')]));
+  $('unduh').disabled=$('cFile').disabled=!siap||sibuk}
+const REN=['rTempat','rTelp','rBidan','rBidanT','rAntar','rDarah','rBiaya','rCatat'],MED={mAlergi:'Alergi',mObat:'Obat dan suplemen',mSakit:'Penyakit dan operasi',mRiwayat:'Riwayat kehamilan'};
+const DOK={fRencana:['rencana',REN,'Rencana tersimpan.'],fMedis:['medis',Object.keys(MED),'Data medis tersimpan.']};
+function panduan(g){const t=triPilih||g?.tri||1;A('#tri button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));isi('gizi',el('h3',{},GIZI[t][0]),el('ul',{},...GIZI[t][1].map(x=>el('li',{},x))));$('jPorsi').textContent='Porsi sehari, trimester '+t;isi('porsi',...PORSI.map(([n,a,b,k])=>baris(n,k,el('b',{},(t===1?a:b)+' porsi'))))}
+function cariMakan(){const q=$('cari').value.trim().toLowerCase(),m=MAKAN.filter(x=>x[0].toLowerCase().includes(q));isi('makanan',...(m.length?m.map(([n,s,k])=>el('div',{className:'baris'},el('div',{},el('b',{},n),el('div',{className:'soft kt'},k)),el('span',{className:'st '+s},s[0].toUpperCase()+s.slice(1)))):[kosong('Belum ada di daftar. Tanyakan bidan atau dokter sebelum makan.')]))}
+function kontak(){const r=satu('rencana')||{},c=[[r.rTempat||'Tempat bersalin',r.rTelp],[r.rBidan||'Bidan atau dokter',r.rBidanT]].filter(x=>x[1]);
+  isi('kontak',...(c.length?c.map(([n,t])=>baris(n,null,el('a',{target:'_top',href:'tel:'+t.replace(/[^\d+]/g,'')},t))):[el('p',{},'Belum ada nomor bidan atau RS. ',el('a',{href:'#persiapan',on:()=>$('darurat').close()},'Isi nomornya'))]));
+  const m=satu('medis')||{},g=hamil(),gol=urutTgl('lab').find(x=>x.j==='gol'),ada=gol||r.rDarah||Object.keys(MED).some(k=>m[k]);
+  const by=lahir(),uk=by&&ambil('tumbuh').filter(x=>x.kg!=null).sort((x,y)=>y.tgl.localeCompare(x.tgl))[0],bb=uk?`${ang2(uk.kg)} kg (${tgl(num(uk.tgl),{day:'numeric',month:'short'})})`:by?.bb?ang(by.bb)+' gram saat lahir':'',mg=by&&awalHamil()!=null?Math.floor((num(by.tgl)-awalHamil())/7):null;
+  isi('medis',el('h3',{},'Untuk petugas IGD'),...(ada||by?[by&&!by.henti&&['Bayi',(by.nama?by.nama+', ':'')+(by.jk==='P'?'perempuan':'laki-laki')+', umur '+umur(ymd()).teks+(bb?', '+bb:'')+(mg?`. Lahir di minggu ${mg}`:'')],by&&['Ibu melahirkan',tgl(num(by.tgl))],g&&['Usia kehamilan',`${g.w} minggu ${g.d} hari, HPL ${tgl(g.hpl)}`],['Golongan darah',gol?.v||'Belum diisi'],r.rDarah&&['Golongan darah dan pendonor, dari rencana',r.rDarah],...Object.entries(MED).map(([k,n])=>[n,m[k]||'Belum diisi'])].filter(Boolean).map(([n,v])=>el('div',{className:'baris'},el('div',{},el('div',{className:'soft kt'},n),el('b',{style:'white-space:pre-line'},v)))):[el('p',{},'Alergi, obat, dan riwayat belum diisi. ',el('a',{href:'#persiapan',on:()=>$('darurat').close()},'Isi data medis'))]))}
+
+/* ---------- Kalender dan cadangan ---------- */
+const galatUnduh='File belum tersimpan. Coba lagi, atau buka lewat Chrome atau Safari.';
+let kal=null;
+function waktuKal(x){const h=n=>tglAngka(n);if(!x.jam)return[h(num(x.tgl)),h(num(x.tgl)+1)];const[j,m]=x.jam.split(':').map(Number),a=j*60+m,w=t=>h(num(x.tgl)+Math.floor(t/1440))+'T'+p2(Math.floor(t%1440/60))+p2(t%60)+'00';return[w(a),w(a+60)]}
+const tglAngka=n=>new Date(n*HARI).toISOString().slice(0,10).replace(/-/g,'');
+const judulKal=x=>x.judul||(lahir()?'Periksa ibu atau bayi':'Periksa kehamilan');
+function bukaKal(x){kal=x;$('eKal').textContent='';$('tKal').textContent=tgl(num(x.tgl),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(x.jam?', '+x.jam:'')+'. '+(x.tempat||x.judul);
+  $('kGoogle').href='https:/'+'/calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:judulKal(x),dates:waktuKal(x).join('/'),location:x.tempat});$('dKal').showModal()}
+function ics(x){const[a,b]=waktuKal(x),v=x.jam?'':';VALUE=DATE',e=t=>t.replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,'\\n'),alarm=t=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+judulKal(x),'TRIGGER:'+t,'END:VALARM'];
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-/'+'/Buku Bumil/'+'/ID','BEGIN:VEVENT','UID:'+x.id+'@buku-bumil','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),`DTSTART${v}:${a}`,`DTEND${v}:${b}`,'SUMMARY:'+judulKal(x),...(x.tempat?['LOCATION:'+e(x.tempat)]:[]),...alarm(x.jam?'-P1D':'-PT15H'),...(x.jam?alarm('-PT2H'):[]),'END:VEVENT','END:VCALENDAR'].map(l=>l.match(/.{1,60}/gu).join('\r\n ')).join('\r\n')+'\r\n'}
+/* Syarat minimal tiap jenis catatan saat dipulihkan, supaya file rusak tidak merusak tampilan */
+const hr=d=>/^\d{4}-\d\d-\d\d$/.test(d.tgl),tks=v=>typeof v==='string'&&v!=='',ak=Number.isFinite,SAH={keluhan:d=>hr(d)&&(d.k==null||Array.isArray(d.k)&&d.k.every(tks)),lahir:d=>hr(d)&&['L','P'].includes(d.jk),kembang:()=>true,imun:d=>Object.entries(d).every(([k,v])=>k==='t'||k==='at'||hr({tgl:v})),tumbuh:d=>hr(d)&&['kg','cm','lk'].every(k=>d[k]==null||ak(d[k])&&d[k]>0),log:d=>!!d.x&&typeof d.x==='object'&&Object.values(d.x).every(v=>v===null||typeof v==='object'&&ak(v.at)&&(v.j==='popok'||v.j==='botol'&&ak(v.ml)||v.j==='susu'&&ak(v.dur)&&tks(v.s))),profil:d=>hr(d)&&['hpl','hpht'].includes(d.basis),hari:()=>true,enam:()=>true,siap:()=>true,cek:d=>hr(d)&&ak(d.w)&&Array.isArray(d.k)&&d.k.every(tks),tas:()=>true,rencana:()=>true,medis:()=>true,janji:d=>hr(d)&&tks(d.tempat)&&typeof d.jam==='string',tanya:d=>tks(d.isi),barang:d=>tks(d.isi),nama:d=>tks(d.isi),tendang:d=>ak(d.start)&&ak(d.end)&&ak(d.n),kontraksi:d=>ak(d.start)&&ak(d.dur),berat:d=>hr(d)&&ak(d.kg),tensi:d=>ak(d.s)&&ak(d.d),usg:hr,foto:d=>hr(d)&&tks(d.aset),lab:d=>hr(d)&&Object.hasOwn(LAB,d.j)&&(LAB[d.j].r?ak(d.v):tks(d.v))};
+const lapor=t=>$('iCad').textContent=t;
+async function unduhCadangan(){sibuk=true;gambar();lapor('Menyiapkan file…');
+  try{const catatan=[...data].filter(([,d])=>Object.hasOwn(SAH,d.t)),foto={};let gagalFoto=0;
+    for(const[,d]of catatan)if(d.aset)try{foto[d.aset]=await aset.fotoData(d.aset)}catch{gagalFoto++}
+    await unduhan.save({filename:`buku-bumil-${ymd()}.json`,data:JSON.stringify({app:'buku-bumil',versi:1,dibuat:ymd(),catatan,foto})});
+    lapor(`Cadangan berisi ${catatan.length} catatan dan ${Object.keys(foto).length} foto.`+(gagalFoto?` ${gagalFoto} foto tidak bisa dimuat dan tidak ikut.`:''))}
+  catch{lapor(galatUnduh)}finally{sibuk=false;gambar()}}
+async function pulihkan(f){sibuk=true;gambar();lapor('Membaca file…');let masuk=0,rusak=0,tanpaFoto=0;
+  try{let c;try{c=JSON.parse(await f.text())}catch{}
+    if(c?.app!=='buku-bumil'||!Array.isArray(c.catatan))return lapor('File ini bukan cadangan Buku Bumil.');
+    const sah=c.catatan.filter(x=>Array.isArray(x)&&/^[\w-]{1,64}$/.test(x[0])&&x[1]&&typeof x[1]==='object'&&Object.hasOwn(SAH,x[1].t)&&SAH[x[1].t](x[1])),perlu=sah.filter(([id])=>!data.has(id));rusak=c.catatan.length-sah.length;
+    for(const[id,asli]of perlu){lapor(`Memulihkan ${masuk+1} dari ${perlu.length}…`);let d={at:0,...asli},up=null;
+      if(d.aset){const b64=c.foto?.[d.aset];if(b64)up=await aset.upload(new Blob([Uint8Array.from(atob(b64),x=>x.charCodeAt(0))],{type:'image/jpeg'}));
+        if(up)d.aset=up.id;else{tanpaFoto++;if(d.t==='foto')continue;const{aset:_,fw,fh,...r}=d;d=r}}
+      if(!simpan(id,d)||!await antre[id]){if(up)aset.delete(up.id).catch(()=>{});throw 0}masuk++}
+    lapor(`${masuk} catatan dipulihkan. ${sah.length-perlu.length} sudah ada dan tidak diubah.`+(tanpaFoto?` ${tanpaFoto} foto tidak bisa dipulihkan.`:'')+(rusak?` ${rusak} catatan rusak dilewati.`:''))}
+  catch{lapor(`Pemulihan berhenti setelah ${masuk} catatan. Periksa internet, lalu pilih file yang sama lagi untuk melanjutkan.`)}finally{sibuk=false;$('cFile').value='';gambar()}}
+
+/* ---------- Tindakan ---------- */
+const kirim=(f,fn)=>$(f).addEventListener('submit',e=>{e.preventDefault();if(fn()!==false)!DOK[f]&&f!=='fProfil'&&$(f).reset()});
+kirim('fProfil',()=>{const b=$('basis').value,t=$('tgl').value,h=num(ymd())-(b==='hpl'?num(t)-280:num(t)),tb=$('tb').value?des($('tb').value):null,bb=$('bb0').value?des($('bb0').value):null;
+  const e=!(h>=0&&h<=308)?(b==='hpl'?'HPL ini tidak cocok dengan hari ini. Periksa lagi tanggalnya.':'HPHT harus hari ini atau sebelumnya, paling lama 44 minggu lalu.'):tb!=null&&!(tb>=100&&tb<=220)?'Tinggi badan harus 100 sampai 220 cm.':bb!=null&&!(bb>=25&&bb<=250)?'Berat harus 25 sampai 250 kg.':'';$('eProfil').textContent=e;if(e)return;ubah=false;mLihat=null;if(simpan('profil',{t:'profil',basis:b,tgl:t,tb,bb0:bb}))toast('Tanggal tersimpan.');scrollTo(0,0)});
+$('ubahTgl').onclick=()=>{const p=satu('profil');$('basis').value=p.basis;$('tgl').value=p.tgl;$('tb').value=p.tb??'';$('bb0').value=p.bb0??'';$('eProfil').textContent='';ubah=true;gambar();$('basis').focus()};
+$('mKini').onclick=()=>{mLihat=null;gambar();$('mTambah').focus()};
+$('batalProfil').onclick=()=>{ubah=false;gambar();$('ubahTgl').focus()};
+const bukaHenti=()=>{const b=!!lahir();$('jHen').textContent=b?'Hentikan tampilan bayi?':'Hentikan hitungan minggu?';$('tHen').textContent=b?'Umur, jadwal imunisasi, dan catatan harian bayi tidak lagi ditampilkan di Hari ini. Semua catatan tetap tersimpan, dan bisa ditampilkan lagi kapan saja.':'Minggu, tugas harian, dan info janin tidak lagi ditampilkan. Semua catatan tetap tersimpan, dan hitungan bisa dilanjutkan kapan saja.';$('yaHenti').textContent=b?'Hentikan tampilan':'Hentikan hitungan';$('dHenti').showModal()};$('henti').onclick=$('hentiBayi').onclick=bukaHenti;$('tdkHenti').onclick=()=>$('dHenti').close();$('yaHenti').onclick=()=>{$('dHenti').close();const k=lahir()?'lahir':'profil';simpan(k,{...satu(k),henti:true})};
+const air=n=>{const id='hari-'+ymd(),d=satu(id)||{t:'hari',air:0};simpan(id,{...d,air:Math.max(0,Math.min(20,(d.air||0)+n))})};$('airT').onclick=()=>air(1);$('airK').onclick=()=>air(-1);
+kirim('fJanji',()=>simpanIsi('fJanji',{t:'janji',tgl:$('jTgl').value,jam:$('jJam').value,tempat:$('jTempat').value.trim()}));
+kirim('fTanya',()=>simpanIsi('fTanya',{t:'tanya',isi:$('tIsi').value.trim()}));kirim('fTas',()=>simpanIsi('fTas',{t:'barang',isi:$('tasIsi').value.trim()}));kirim('fNama',()=>simpanIsi('fNama',{t:'nama',isi:$('nIsi').value.trim(),arti:$('nArti').value.trim()}));
+for(const[f,[id,K,pesan]]of Object.entries(DOK)){$(f).addEventListener('input',()=>$(f).dataset.ubah=1);kirim(f,()=>{const o={t:id};for(const i of K)o[i]=$(i).value.trim();if(simpan(id,o)){delete $(f).dataset.ubah;toast(pesan)}})}
+$('sub').onclick=e=>{if(e.target.dataset.s){sub=e.target.dataset.s;gambar()}};$('tri').onclick=e=>{if(e.target.dataset.t){triPilih=+e.target.dataset.t;gambar()}};
+function akhirT(a,taps){const n=taps.length;if(!simpan('aktif-tendang',null))return;if(n)baru({t:'tendang',start:a.start,end:Date.now(),n});$('awasT').dataset.simpan='1';isi('awasT',n>=10?el('p',{},el('b',{},'Sudah 10 gerakan. Tersimpan.')):awas('Belum sampai 10. Kalau gerakan terasa berkurang dari biasanya, hubungi bidan atau pergi ke RS sekarang.'))}
+$('tapTendang').onclick=()=>{const a=satu('aktif-tendang');if(!a){$('awasT').dataset.simpan='';return simpan('aktif-tendang',{t:'aktif',start:Date.now(),taps:[]})}const taps=[...a.taps,Date.now()];taps.length>=10?akhirT(a,taps):simpan('aktif-tendang',{...a,taps})};
+$('undoT').onclick=()=>{const a=satu('aktif-tendang');if(a)simpan('aktif-tendang',{...a,taps:a.taps.slice(0,-1)})};$('selesaiT').onclick=()=>{const a=satu('aktif-tendang');if(a)akhirT(a,a.taps)};
+$('tapKon').onclick=()=>{const k=satu('aktif-kontraksi');if(!k)return simpan('aktif-kontraksi',{t:'aktif',start:Date.now()});const d=Math.max(1,Math.round((Date.now()-k.start)/1000));if(!simpan('aktif-kontraksi',null))return;d>600?toast('Lebih dari 10 menit, jadi tidak disimpan. Mungkin lupa diketuk.'):baru({t:'kontraksi',start:k.start,dur:d})};
+kirim('fB',()=>{const kg=des($('bKg').value),t=$('bTgl').value||ymd(),e=!(kg>=25&&kg<=250)?'Berat harus 25 sampai 250 kg.':num(t)>num(ymd())?'Tanggal tidak boleh setelah hari ini.':'';$('eB').textContent=e;return e?false:simpanIsi('fB',{t:'berat',kg,tgl:t})});
+kirim('fD',()=>{const s=des($('dS').value),d=des($('dD').value),e=!(s>=60&&s<=260&&d>=30&&d<=180&&s>d)?'Periksa angkanya. Contoh yang benar: atas 110, bawah 70.':'';$('eD').textContent=e;return e?false:simpanIsi('fD',{t:'tensi',s:Math.round(s),d:Math.round(d)})});
+const tglLampau=(t,e)=>{const v=t||ymd();if(num(v)>num(ymd())){$(e).textContent='Tanggal tidak boleh setelah hari ini.';return null}return v};
+$('fFoto').addEventListener('submit',e=>{e.preventDefault();const t=tglLampau($('pTgl').value,'eFoto');if(t)kirimFoto('fFoto','bFoto','eFoto',ed.fFoto?null:$('pFile').files[0],{t:'foto',tgl:t,cat:$('pCat').value.trim()},'Foto tersimpan.')});
+$('fU').addEventListener('submit',e=>{e.preventDefault();const t=tglLampau($('uTgl').value,'eU');if(!t)return;const n=i=>$(i).value.trim()?Math.round(+$(i).value.trim().replace(/[.,](?=\d{3}$)/,'').replace(',','.')):null,b=n('uBerat'),j=n('uDjj'),pos=$('uPos').value,cat=$('uCat').value.trim(),f=$('uFile').files[0];
+  const g=b!=null&&!(b>=1&&b<=7000)?'Taksiran berat diisi dalam gram, paling banyak 7.000.':j!=null&&!(j>=50&&j<=250)?'Detak jantung harus 50 sampai 250 per menit.':b==null&&j==null&&!pos&&!cat&&!f&&!satu(ed.fU)?.aset?'Isi minimal satu hasil atau foto.':'';$('eU').textContent=g;
+  if(!g)kirimFoto('fU','bU','eU',f,{t:'usg',tgl:t,berat:b,djj:j,pos,cat},'Hasil USG tersimpan.')});
+isi('lJenis',...Object.entries(LAB).map(([k,x])=>el('option',{value:k},x.n)));$('lJenis').onchange=pilihLab;pilihLab();
+kirim('fL',()=>{const j=$('lJenis').value,x=LAB[j],t=tglLampau($('lTgl').value,'eL');if(!t)return false;const v=x.r?des($('lAngka').value):x.o?$('lPilih').value:$('lTeks').value.trim(),nama=$('lNama').value.trim();
+  const e=x.r&&!(v>=x.r[0]&&v<=x.r[1])?`${x.n} harus ${x.r[0]} sampai ${x.r[1]} ${x.s}.`:j==='lain'&&!(nama&&v)?'Isi nama tes dan hasilnya.':'';$('eL').textContent=e;return e?false:simpanIsi('fL',{t:'lab',j,v,tgl:t,...(j==='lain'?{nama}:{})})});
+$('fL').addEventListener('reset',()=>setTimeout(pilihLab));
+$('unduh').onclick=unduhCadangan;$('cFile').onchange=e=>e.target.files[0]&&pulihkan(e.target.files[0]);$('tutupKal').onclick=()=>$('dKal').close();$('kIcs').onclick=async()=>{$('eKal').textContent='';try{await unduhan.save({filename:`periksa-${kal.tgl}.ics`,data:ics(kal)});$('dKal').close()}catch{$('eKal').textContent=galatUnduh}};
+const kePantau=s=>{lihatHamil=false;sub=s;ke('pantau');gambar()};$('keSusu').onclick=()=>kePantau('susu');$('kePopok').onclick=()=>kePantau('popok');$('gantiCatatan').onclick=()=>{lihatHamil=!lihatHamil;gambar()};
+$('bLahir').onclick=$('ubahLahir').onclick=bukaLahir;$('batalLahir').onclick=()=>$('dLahir').close();$('hapusLahir').onclick=()=>{$('dLahir').close();hapus('lahir','Data lahir')};
+$('fLahir').addEventListener('submit',e=>{e.preventDefault();const t=$('hTgl').value,n=i=>$(i).value.trim()?des($(i).value.trim().replace(/[.,](?=\d{3}$)/,'')):null,bb=n('hBb'),pb=n('hPb'),lk=n('hLk'),a=awalHamil(),g=num(t)>num(ymd())?'Tanggal tidak boleh setelah hari ini.':a!=null&&(num(t)-a<140||num(t)-a>315)?'Tanggal lahir tidak cocok dengan tanggal kehamilan. Periksa keduanya.':bb!=null&&!(bb>=300&&bb<=7000)?'Berat lahir diisi dalam gram, 300 sampai 7.000.':pb!=null&&!(pb>=20&&pb<=65)?'Panjang lahir harus 20 sampai 65 cm.':lk!=null&&!(lk>=15&&lk<=45)?'Lingkar kepala harus 15 sampai 45 cm.':'';$('eLah').textContent=g;if(g)return;
+  const l=lahir();if(simpan('lahir',{...l,t:'lahir',tgl:t,nama:$('hNama').value.trim(),jk:$('hJk').value,bb,pb,lk})){$('dLahir').close();lihatHamil=false;rentang=null;scrollTo(0,0);toast(l?'Data lahir diperbarui.':'Selamat atas kelahiran bayinya.')}});
+$('fImun').addEventListener('submit',e=>{e.preventDefault();const t=$('iTgl').value,g=num(t)>num(ymd())?'Tanggal tidak boleh setelah hari ini.':t<lahir().tgl?'Tanggal tidak boleh sebelum bayi lahir.':'';$('eI').textContent=g;if(g)return;if(simpan('imun',{...satu('imun'),t:'imun',[imunBuka]:t}))$('dImun').close()});
+$('hapusImun').onclick=()=>{const{[imunBuka]:_,...r}=satu('imun');simpan('imun',r);$('dImun').close()};$('tutupImun').onclick=()=>$('dImun').close();
+A('[data-sisi]').forEach(b=>b.onclick=()=>simpan('aktif-susu',{t:'aktif',sisi:b.dataset.sisi,start:Date.now()}));$('batalSusu').onclick=()=>simpan('aktif-susu',null);
+$('tapSusu').onclick=()=>{const k=satu('aktif-susu');if(!k)return;const d=Math.max(1,Math.round((Date.now()-k.start)/1000));if(!simpan('aktif-susu',null))return;d>7200?toast('Lebih dari 2 jam, jadi tidak disimpan. Mungkin lupa diketuk.'):catat({j:'susu',s:k.sisi,at:k.start,dur:d})};
+kirim('fBotol',()=>{const m=Math.round(des($('oMl').value)),e=!(m>=1&&m<=500)?'Isi 1 sampai 500 ml.':'';$('eO').textContent=e;return e?false:catat({j:'botol',ml:m,at:Date.now()})});
+A('[data-popok]').forEach(b=>b.onclick=()=>{const j=b.dataset.popok;if(catat({j:'popok',p:j!=='bab',b:j!=='pipis',at:Date.now()}))toast(b.textContent+' dicatat.')});
+$('ukur').onclick=e=>{if(e.target.dataset.u){ukur=e.target.dataset.u;gambar()}};
+kirim('fG',()=>{const t=tglLampau($('gTgl').value,'eG');if(!t)return false;const o={},I={kg:'gKg',cm:'gCm',lk:'gLk'};let e='';for(const u in UKUR){const v=$(I[u]).value.trim(),[n,s,a,b]=UKUR[u];o[u]=v?des(v):null;if(v&&!(o[u]>=a&&o[u]<=b))e||=`${n} harus ${ang(a)} sampai ${b} ${s}.`}
+  e||=t<lahir().tgl?'Tanggal tidak boleh sebelum bayi lahir.':Object.values(o).every(v=>v==null)?'Isi minimal satu ukuran.':'';$('eG').textContent=e;return e?false:simpanIsi('fG',{t:'tumbuh',tgl:t,...o})});
+kirim('fKel',()=>{const t=tglLampau($('qTgl').value,'eQ');if(!t)return false;const k=A('#qPilih input').filter(i=>i.checked).map(i=>i.value),hati=$('qHati').value,cat=$('qCat').value.trim();$('eQ').textContent=k.length||hati||cat?'':'Pilih minimal satu keluhan, suasana hati, atau tulis catatan.';return k.length||hati||cat?simpanIsi('fKel',{t:'keluhan',tgl:t,k,hati,cat}):false});
+$('tutupFoto').onclick=()=>$('dFoto').close();$('ubahFoto').onclick=()=>{$('dFoto').close();ke('foto');mulaiUbah('fFoto',fotoBuka)};$('hapusFoto').onclick=()=>{$('dFoto').close();tanyaHapus(fotoBuka)};$('tdkHapus').onclick=()=>$('dHapus').close();$('yaHapus').onclick=()=>{$('dHapus').close();hapusPermanen(fotoBuka)};
+$('salin').onclick=async()=>{const g=hamil(),x=['Ringkasan kehamilan, '+tgl(num(ymd()))],B=ambil('berat').sort((a,b)=>b.tgl.localeCompare(a.tgl)).slice(0,5),D=ambil('tensi').sort((a,b)=>b.at-a.at).slice(0,5),T=ambil('tendang').sort((a,b)=>b.start-a.start).slice(0,5),Q=ambil('tanya').filter(q=>!q.ok);
+  if(g)x.push(`Usia ${g.w} minggu ${g.d} hari, HPL ${tgl(g.hpl)}`);const md=satu('medis')||{};for(const[k,n]of Object.entries(MED))if(md[k])x.push(n+': '+md[k]);if(B.length)x.push('Berat: '+B.map(b=>`${ang(b.kg)} kg (${tgl(num(b.tgl),{day:'numeric',month:'short'})})`).join(', '));if(D.length)x.push('Tensi: '+D.map(d=>`${d.s}/${d.d} (${jam(d.at)})`).join('; '));if(T.length)x.push('Gerakan: '+T.map(t=>`${t.n} dalam ${Math.max(1,Math.round((t.end-t.start)/6e4))} menit (${jam(t.start)})`).join('; '));for(const u of urutTgl('usg').slice(0,3))x.push(`USG ${diMinggu(u.tgl)}: `+([u.berat&&ang(u.berat)+' g',u.djj&&'DJJ '+u.djj,u.pos,u.cat].filter(Boolean).join(', ')||'hanya foto'));const lb=urutTgl('lab').slice(0,12);if(lb.length)x.push('Lab: '+lb.map(l=>`${labNama(l)} ${labHasil(l)} (${tgl(num(l.tgl),{day:'numeric',month:'short'})})`).join('; '));if(Q.length)x.push('Pertanyaan:',...Q.map(q=>'- '+q.isi));
+  if(g){let n=0;const h=Math.min(30,g.h+1);for(let i=0;i<h;i++)if(satu('hari-'+tglDari(num(ymd())-i))?.sup)n++;x.push(`TTD atau MMS: ${n} dari ${h} hari terakhir`)}
+  const by=lahir();for(const c of ambil('cek').filter(c=>c.k.length).sort((a,b)=>b.w-a.w).slice(0,4))x.push(`Cek minggu ${c.w}: ${teksCek(c)}`);if(by)x[0]='Ringkasan ibu dan bayi, '+tgl(num(ymd()));
+  const K14=ambil('keluhan').filter(k=>k.tgl>=tglDari(num(ymd())-13)),hit={};for(const k of K14)for(const n of new Set([...(k.k||[]),k.hati&&'suasana hati '+k.hati.toLowerCase()].filter(Boolean)))(hit[n]??=new Set).add(k.tgl);
+  if(K14.length)x.push('Keluhan ibu 14 hari terakhir: '+Object.entries(hit).map(([n,t])=>`${n} ${t.size} hari`).join(', '),...K14.filter(k=>k.cat).map(k=>`- ${tgl(num(k.tgl),{day:'numeric',month:'short'})}: ${k.cat}`));
+  if(by&&!by.henti){const im=satu('imun')||{},G=ambil('tumbuh').sort((a,b)=>b.tgl.localeCompare(a.tgl)).slice(0,3),L=log().filter(e=>Date.now()-e.at<HARI),V=VAKSIN.flatMap(v=>v[2]).filter(([k])=>im[k]);
+    x.push(`Bayi: ${by.nama?by.nama+', ':''}${by.jk==='P'?'perempuan':'laki-laki'}, umur ${umur(ymd()).teks}, lahir ${tgl(num(by.tgl))}`+(by.bb?`, ${ang(by.bb)} g`:'')+(by.pb?`, ${ang(by.pb)} cm`:''));
+    if(G.length)x.push('Ukuran bayi: '+G.map(e=>[e.kg!=null&&ang2(e.kg)+' kg',e.cm!=null&&ang(e.cm)+' cm',e.lk!=null&&'LK '+ang(e.lk)+' cm'].filter(Boolean).join(', ')+` (${tgl(num(e.tgl),{day:'numeric',month:'short'})})`).join('; '));
+    if(L.length)x.push(`24 jam terakhir: ${L.filter(minum).length} kali menyusu, ${L.filter(e=>e.p).length} pipis, ${L.filter(e=>e.b).length} BAB`);if(V.length)x.push('Imunisasi: '+V.map(([k,n])=>`${n} (${tgl(num(im[k]),{day:'numeric',month:'short',year:'numeric'})})`).join(', '))}
+  if(x.length===1)x.push('Belum ada catatan.');$('teks').value=x.join('\n');$('lTeks').hidden=false;try{await navigator.clipboard.writeText($('teks').value);toast('Ringkasan tersalin.')}catch{$('teks').focus();$('teks').select();toast('Teks sudah dipilih. Salin secara manual.')}};
+$('tdKurang').onclick=()=>{blnTtd=geserBln(blnTtd,-1);ttd()};$('tdTambah').onclick=()=>{blnTtd=geserBln(blnTtd,1);ttd()};$('tutupTtd').onclick=()=>$('dTtd').close();
+$('cPilih').onchange=awasCek;$('batalCek').onclick=()=>$('dCek').close();$('fCek').addEventListener('submit',e=>{e.preventDefault();const id='cek-'+cekMinggu;if(simpan(id,{at:Date.now(),...satu(id),t:'cek',w:cekMinggu,tgl:ymd(),k:pilihCek()})){$('dCek').close();toast('Cek minggu '+cekMinggu+' tersimpan.')}});
+$('btnDarurat').onclick=()=>$('darurat').showModal();$('tutupDar').onclick=()=>$('darurat').close();$('cari').oninput=cariMakan;
+function ke(v){if(v===layar)return scrollTo(0,0);layar=v;layanan.pindah(v);rute()}
+function rute(){const h=layar,v=A('[data-v]').some(x=>x.dataset.v===h)?h:'hari-ini';A('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);A('nav a').forEach(a=>a.hash==='#'+(v==='foto'?'hari-ini':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(v==='pantau')gambar();if(v==='pantau')grafik(ambil('berat').sort((x,y)=>x.tgl.localeCompare(y.tgl)||x.at-y.at))}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a){e.preventDefault();ke(a.hash.slice(1))}});layanan.saatKembali(h=>{layar=h;rute()});let tglKini=ymd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)gambar()});setInterval(()=>{if(ymd()!==tglKini){tglKini=ymd();gambar()}},30000);
+const ro=new ResizeObserver(()=>sub==='tumbuh'?gambar():sub==='berat'&&grafik(ambil('berat').sort((x,y)=>x.tgl.localeCompare(y.tgl)||x.at-y.at)));ro.observe($('sub'));
+if(layanan.web){$('lAlamat').hidden=false;$('alamatG').required=true}
+/* Link yang sudah berisi ?k= boleh ditempel utuh, kodenya langsung terisi */
+$('alamatG').oninput=()=>{const m=$('alamatG').value.trim().match(/^([^?#]+)[?#].*?\bk=([\w-]+)/);if(m){$('alamatG').value=m[1];$('kodeKel').value=m[2]}};
+$('fMasuk').addEventListener('submit',async e=>{e.preventDefault();const b=$('bMasuk'),url=$('alamatG').value.trim().replace(/[?#].*$/,'');
+  if(layanan.web&&!/^https:\/\/script\.google\.com\/(a\/)?macros\/[\w.\/-]+\/exec$/.test(url)){$('eMasuk').textContent='Alamat harus diawali script.google.com dan diakhiri /exec.';return}b.disabled=true;b.textContent='Memeriksa…';$('eMasuk').textContent='';
+  try{await layanan.masuk($('kodeKel').value.toUpperCase().replace(/[^A-Z0-9]/g,''),url);$('fMasuk').reset()}catch(e){$('eMasuk').textContent={kode:'Kode salah. Periksa lagi hurufnya.',belum:'Penyimpanan belum disiapkan. Jalankan fungsi siapkan di Apps Script dulu.'}[e.code]||(layanan.web&&navigator.onLine?'Google tidak menjawab. Pastikan alamatnya benar, aksesnya Siapa saja, dan Kode.gs terbaru sudah diterapkan sebagai versi baru.':'Belum tersambung. Periksa internet lalu ulangi.')}finally{b.disabled=false;b.textContent='Buka catatan'}});
+addEventListener('beforeunload',e=>{if(pend.size)e.preventDefault()});
+if(layanan.web&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e.message));
+cariMakan();gambar();rute();sambung();
+}
+</script>
+</body></html>
